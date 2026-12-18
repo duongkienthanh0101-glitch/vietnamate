@@ -24,3 +24,10 @@
 .level-question [role=status]{margin-top:8px;min-height:1.4em}
 .level-section .opt.r:disabled{opacity:1}
 @media(max-width:650px){.level-grid,.level-intro{grid-template-columns:1fr}.level-intro>.level-image{max-height:200px}}
+
+.level-filter{display:flex;flex-wrap:wrap;gap:8px;min-height:0;border:0;justify-content:flex-start;margin-top:14px}
+.level-filter a[aria-current=page]{background:#e0f0ff;border-color:#4284b4;color:#123e62}
+.level-count,.level-note{font-size:.9rem;margin-top:8px}
+.level-speaking{padding-left:1.3rem;margin:10px 0}
+.level-speaking li+li{margin-top:4px}
+.level-heading{align-items:flex-start}
