@@ -49,7 +49,7 @@ label{font-weight:700;font-size:14px}
 .line{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:2px dashed #BDB7E6}.line div{flex:1}.line b{display:block;font:800 22px/1.2 var(--d)}.line .btn{min-height:36px;padding:4px 12px;font-size:13px}
 .big{font:800 28px/1.25 var(--d);margin-top:8px}
 .foot{text-align:center;margin-top:36px}.foot button{text-decoration:underline;color:var(--mut);font-size:12px}
-</style>
+</style><link rel="stylesheet" href="learning-style.css">
 <style>:root{--bg:#F8F8F6;--ink:#0E0E10;--mut:#6F6F76;--line:#E5E5E0}
 body{background:var(--bg);font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .vm{display:block;max-width:720px;margin:0 auto;padding:16px 18px 0;font:800 20px "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.04em;color:#0E0E10;text-decoration:none}.vm i{color:#FF5A36;font-style:normal}
@@ -155,11 +155,34 @@ const Qp=new URLSearchParams(location.search);
 if(!FOR.student&&Qp.get('s')){FOR.student=Qp.get('s').slice(0,40);FOR.teacher=FOR.teacher||(Qp.get('t')||'').slice(0,40);FOR.message=FOR.message||(Qp.get('m')||'I made this for you. Ten minutes a day is enough. Say every word out loud, and tell me which sounds feel hard.').slice(0,300)}
 const API=/*API*/''/*ENDAPI*/;
 function track(ev,d){if(!API||!S.name)return;try{fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({student:S.name,event:ev,ts:new Date().toISOString()},d||{}))}).catch(()=>{})}catch(e){}}
-const $=s=>document.querySelector(s),app=$('#app'),KEY='vnSound:'+FOR.student;
-let S={name:FOR.student,best:{},hard:[]};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-if(FOR.student)S.name=FOR.student;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),app=$('#app');
+const HOSTED_LAB='https://duongkienthanh0101-glitch.github.io/vietnamate/sound-lab.html';
+const LAST_LEARNER='vnSound.lastLearner';
+const online=/^https?:$/.test(location.protocol);
+function stored(key){
+  try{return localStorage.getItem(key)}catch(e){return null}
+}
+function profile(key){
+  try{return JSON.parse(stored(key))||{}}catch(e){return {}}
+}
+const legacy=profile('vnSound:');
+function learner(name){
+  const key='vnSound:'+name;
+  const data=stored(key)?profile(key):legacy.name===name?legacy:{};
+  return {best:{},hard:[],...data,name};
+}
+let S=learner(FOR.student||stored(LAST_LEARNER)||legacy.name||'');
+const save=()=>{try{
+  localStorage.setItem('vnSound:'+S.name,JSON.stringify(S));
+  if(!FOR.student)localStorage.setItem(LAST_LEARNER,S.name);
+}catch(e){}};
+function openLink(){
+  const url=new URL(online?location.href:HOSTED_LAB);
+  url.search='';
+  url.hash='';
+  return url;
+}
+const shareGoals=()=>online||!FOR.student?'<a href="study-with.html#goals">Share my goals with Thành</a>':'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const q=t=>esc(JSON.stringify(t));
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -168,34 +191,44 @@ let cur;
 function say(t,slow,cb){
   if(cur){cur.pause();cur.onended=null}
   if(AUDIO[t]){cur=new Audio('data:audio/mp4;base64,'+AUDIO[t]);cur.playbackRate=slow?.65:1;cur.onended=cb||null;cur.play().catch(()=>{});return}
-  if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=slow?.55:.9;if(cb)u.onend=cb;speechSynthesis.speak(u)}
 }
-const btns=t=>`<button class="btn main" onclick="event.stopPropagation();say(${q(t)})">▶ Listen</button><button class="btn" onclick="event.stopPropagation();say(${q(t)},true)">Slow</button>`;
+const btns=t=>`<button class="btn main" onclick="event.stopPropagation();say(${q(t)})">▶ Listen</button><button class="btn" onclick="event.stopPropagation();say(${q(t)},true)">Listen slowly</button>`;
 const curve=k=>`<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="${CV[k]}"/></svg>`;
 const stars=n=>'●'.repeat(n)+'○'.repeat(3-n);
 const starN=s=>s>=7?3:s>=6?2:s>=4?1:0;
 let V={n:'home'};
 function go(v){if(cur)cur.pause();V=v;draw();scrollTo(0,0)}
 function draw(){
-  if(!S.name&&V.n!=='teacher')return welcome();
+  if(V.n==='welcome'||(!S.name&&V.n!=='teacher'))return welcome();
   ({home,mod,tricky,teacher})[V.n]();
 }
-const foot=()=>FOR.student?'':`<div class="foot"><button onclick="go({n:'teacher'})">Dành cho giáo viên</button></div>`;
+const foot=()=>FOR.student?'':`<div class="foot"><button onclick="go({n:'teacher'})">Teacher tools</button></div>`;
 function welcome(){
   app.innerHTML=`<h1>Vietnamese<br>Sound Lab</h1><p class="sub">Saigon pronunciation, in short sessions.</p>
-  <div style="margin-top:28px"><label for="nm">Your name</label><input id="nm" placeholder="Type your name"><button class="btn main wide" onclick="const v=$('#nm').value.trim();if(v){S.name=v;save();go({n:'home'})}">Start</button></div>${foot()}`;
+  <form id="learner-form" style="margin-top:28px"><label for="nm">Your name</label><input id="nm" autocomplete="given-name" maxlength="40" placeholder="Type your name" required><button class="btn main wide" type="submit">Start</button></form>
+  <p class="mut">Your name and practice progress are saved in this browser.</p>${shareGoals()}${foot()}`;
+  $('#learner-form').addEventListener('submit',event=>{
+    event.preventDefault();
+    const name=$('#nm').value.trim();
+    if(!name){$('#nm').focus();return}
+    S=learner(name);
+    save();
+    go({n:'home'});
+  });
 }
+
 function home(){
   app.innerHTML=`<h1>Hi, ${esc(S.name)}.</h1><p class="sub">Vietnamese Sound Lab · Saigon accent${FOR.teacher?' · from '+esc(FOR.teacher):''}</p>
   ${FOR.message?`<div class="card pad msg"><p>${esc(FOR.message).replace(/\n/g,'<br>')}</p>${FOR.teacher?`<p class="mut">— ${esc(FOR.teacher)}</p>`:''}</div>`:''}
-  <div class="toc">${M.map((m,i)=>`<button onclick="go({n:'mod',m:${i},s:0})"><span class="no">${i+1}</span><span><b>${m.n}</b><small>${m.vi}</small></span><span class="st">${S.best[m.id]!=null?stars(starN(S.best[m.id])):''}</span></button>`).join('')}
+  <div class="toc">${M.map((m,i)=>`<button onclick="go({n:'mod',m:${i},s:0})"><span class="no">${i+1}</span><span><b>${m.n}</b><small lang="vi">${m.vi}</small></span><span class="st">${S.best[m.id]!=null?stars(starN(S.best[m.id])):''}</span></button>`).join('')}
   ${S.hard.length?`<button onclick="go({n:'tricky'})"><span class="no">!</span><span><b>My tricky ones</b><small>${S.hard.length} to practise</small></span></button>`:''}</div>
-  <p class="mut" style="margin-top:22px">Each lesson: Learn, Listen, Speak, Check. Ten minutes a day is plenty.</p>${foot()}`;
+  <p class="mut" style="margin-top:22px">Start with Learn, then try Listen, Speak and Quiz. Ten minutes a day is plenty.</p>
+  <div class="foot">${FOR.student?(online?`<a href="${esc(openLink())}">Open the shared Sound Lab</a>`:''):`<button type="button" onclick="go({n:'welcome'});$('#nm').focus()">Change learner name</button>`} ${shareGoals()}</div>${foot()}`;
 }
-const STEPS=['Learn','Listen','Speak','Check'];
+const STEPS=['Learn','Listen','Speak','Quiz'];
 function mod(){
   const m=M[V.m];
-  const top=`<div class="top"><button class="bk" aria-label="Back" onclick="go({n:'home'})">←</button><b>${m.n}<small>${m.vi}</small></b></div>
+  const top=`<div class="top"><button class="bk" aria-label="Back" onclick="go({n:'home'})">←</button><b>${m.n}<small lang="vi">${m.vi}</small></b></div>
   <div class="steps">${STEPS.map((s,i)=>`<button class="${V.s===i?'on':''}" onclick="go({n:'mod',m:${V.m},s:${i}})">${s}</button>`).join('')}</div>`;
   if(V.s===0)track('lesson',{module:m.id});
   app.innerHTML=top+'<div id="body"></div>';
@@ -205,8 +238,8 @@ const word=c=>c.seg?c.seg.map(p=>`<span class="${p[1]}">${esc(p[0])}</span>`).jo
 function learn(m){
   let h=`<div class="tip">${m.intro}</div>`;
   if(m.kind==='words')h+=`<div class="lg"><span class="o">■ start sound</span><span class="v">■ vowel + tone mark</span><span class="f">■ end sound</span></div>`;
-  h+=m.cards.map(c=>`<div class="lc">${c.curve||c.k?`<div class="k">${c.curve?curve(c.curve)+`<small>${c.vi}</small>`:c.k}</div>`:''}<div class="lb"><b class="w">${word(c)}</b><span class="mean">${esc(c.en)}</span>${c.t?`<br><span class="tag">${c.t}</span>`:''}${c.hint?`<p class="mut">${esc(c.hint)}</p>`:''}</div><div class="pl">${btns(c.vi)}</div></div>`).join('');
-  if(m.sets)h+=`<h2>Compare side by side</h2>`+m.sets.map(s=>`<div class="cmp">${s.map(w=>`<button onclick="say(${q(w[0])})"><b>${w[0]}</b><small>${esc(w[1])}</small></button>`).join('')}</div>`).join('');
+  h+=m.cards.map(c=>`<div class="lc">${c.curve||c.k?`<div class="k">${c.curve?curve(c.curve)+`<small>${c.vi}</small>`:c.k}</div>`:''}<div class="lb"><b class="w" lang="vi">${word(c)}</b><span class="mean">${esc(c.en)}</span>${c.t?`<br><span class="tag">${c.t}</span>`:''}${c.hint?`<p class="mut">${esc(c.hint)}</p>`:''}</div><div class="pl">${btns(c.vi)}</div></div>`).join('');
+  if(m.sets)h+=`<h2>Compare side by side</h2>`+m.sets.map(s=>`<div class="cmp">${s.map(w=>`<button onclick="say(${q(w[0])})"><b lang="vi">${w[0]}</b><small>${esc(w[1])}</small></button>`).join('')}</div>`).join('');
   h+=`<button class="btn main wide" onclick="go({n:'mod',m:${V.m},s:1})">Next: Listen →</button>`;
   $('#body').innerHTML=h;
 }
@@ -253,7 +286,7 @@ function listen(m){
   $('#body').innerHTML=`<div class="tip">Close your eyes if you like. Tap ▶ and pick what you hear. Keep going until it feels easy.</div><button class="btn main wide" onclick="begin(M[V.m],true)">Start listening practice</button>`;
 }
 function check(m){
-  $('#body').innerHTML=`<div class="tip">8 questions. Get 6 or more to pass. Tricky words are saved so you can practise them later.</div><button class="btn main wide" onclick="begin(M[V.m],false)">Start check</button>${S.best[m.id]!=null?`<p class="mut center" style="margin-top:12px">Best: ${S.best[m.id]}/8 ${stars(starN(S.best[m.id]))}</p>`:''}`;
+  $('#body').innerHTML=`<div class="tip">8 questions. Get 6 or more to pass. Tricky words are saved so you can practise them later.</div><button class="btn main wide" onclick="begin(M[V.m],false)">Start quiz</button>${S.best[m.id]!=null?`<p class="mut center" style="margin-top:12px">Best: ${S.best[m.id]}/8 ${stars(starN(S.best[m.id]))}</p>`:''}`;
 }
 function result(){
   const m=Z.m,s=Z.sc,pass=s>=6;track('check',{module:m.id,score:s,total:8,missed:(Z.miss||[]).join(' | ')});
@@ -277,7 +310,7 @@ let IT=[];
 function speak(m){
   IT=items(m);
   $('#body').innerHTML=`<div class="tip">Listen, tap <b>● Record</b>, say it, tap again to stop. Then tap <b>Compare</b> to hear the model and your voice back to back. Your recordings stay on this device.</div>
-  <div>${IT.map((w,i)=>`<div class="line"><div><b>${esc(w[0])}</b><span class="mut">${esc(w[1])}</span></div><button class="btn" onclick="say(${q(w[0])})">▶</button><button class="btn rec ${recVi===w[0]?'on':''}" onclick="tr(${i})">${recVi===w[0]?'■ Stop':'● Record'}</button>${REC[w[0]]?`<button class="btn" onclick="cmp(${i})">Compare</button>`:''}</div>`).join('')}</div>`;
+  <div>${IT.map((w,i)=>`<div class="line"><div><b>${esc(w[0])}</b><span class="mut">${esc(w[1])}</span></div><button class="btn" onclick="say(${q(w[0])})" aria-label="Listen to the example">▶</button><button class="btn rec ${recVi===w[0]?'on':''}" onclick="tr(${i})">${recVi===w[0]?'■ Stop':'● Record'}</button>${REC[w[0]]?`<button class="btn" onclick="cmp(${i})">Compare</button>`:''}</div>`).join('')}</div>`;
 }
 async function tr(i){
   const v=IT[i][0];
@@ -292,30 +325,47 @@ async function tr(i){
 function keep(){const y=scrollY;speak(M[V.m]);scrollTo(0,y)}
 function cmp(i){const v=IT[i][0];say(v,false,()=>{cur=new Audio(REC[v]);cur.play()})}
 function tricky(){
-  app.innerHTML=`<div class="top"><button class="bk" onclick="go({n:'home'})">←</button><b>My tricky ones<small>Words you missed. Get them right to clear them.</small></b></div>
+  app.innerHTML=`<div class="top"><button class="bk" aria-label="Back" onclick="go({n:'home'})">←</button><b>My tricky ones<small>Words you missed. Get them right to clear them.</small></b></div>
   <div>${S.hard.map(v=>`<div class="line"><div><b>${esc(v)}</b><span class="mut">${esc(EN[v]||'')}</span></div>${btns(v)}</div>`).join('')||'<div class="pad">Nothing here. Great!</div>'}</div>
   <button class="btn wide" onclick="S.hard=[];save();go({n:'home'})">Clear list</button>`;
 }
 function teacher(){
-  app.innerHTML=`<div class="top"><button class="bk" onclick="go({n:'home'})">←</button><b>Dành cho giáo viên<small>Tạo file riêng cho từng học viên</small></b></div>
-  <div class="card pad"><label>Tên học viên<input id="f1" placeholder="Ví dụ: Peter"></label><label>Tên của bạn (có thể để trống)<input id="f2" placeholder="Ví dụ: cô Thanh"></label>
-  <label>Lời nhắn (nên viết bằng tiếng Anh)<textarea id="f3" rows="4">I made this for you. Ten minutes a day is enough. Say the words out loud, and tell me which sounds feel hard.</textarea></label>
-  <button class="btn main wide" onclick="make()">Tải file riêng cho học viên</button><button class="btn wide" onclick="mklink()">Tạo link riêng (khi đã đưa lên web)</button><textarea id="lk" rows="3" hidden></textarea><p class="mut" id="tmsg">File mới sẽ nằm trong thư mục Tải về.</p></div>`;
+  app.innerHTML=`<div class="top"><button class="bk" aria-label="Back" onclick="go({n:'home'})">←</button><b>Teacher tools<small>Share the Sound Lab</small></b></div>
+  <div class="card pad" style="margin-bottom:18px"><p><strong>One link for all learners</strong></p><p class="mut">Each learner enters their own name.</p>
+  <button class="btn main wide" onclick="copyLink(openLink())">Copy open student link</button></div>
+  <div class="card pad"><label>Student name<input id="f1" maxlength="40" placeholder="e.g. Peter"></label><label>Teacher name (optional)<input id="f2" placeholder="e.g. Thành"></label>
+  <label>Message to your student<textarea id="f3" rows="4">I made this for you. Ten minutes a day is enough. Say the words out loud, and tell me which sounds feel hard.</textarea></label>
+  <button class="btn main wide" onclick="make()">Download student copy</button><button class="btn wide" onclick="mklink()">Create student link</button><textarea id="lk" rows="2" aria-label="Student link" readonly hidden></textarea><p class="mut" id="tmsg" role="status"></p></div>`;
 }
 function mklink(){
-  const n=$('#f1').value.trim();if(!n){$('#tmsg').textContent='Bạn nhập tên học viên trước nhé.';return}
-  if(!/^https?:/.test(location.protocol)){$('#tmsg').textContent='Link chỉ dùng được khi web đã được đưa lên mạng. Hiện tại hãy dùng nút tải file.';return}
-  const u=new URL(location.href.split('?')[0]);u.searchParams.set('s',n);const t=$('#f2').value.trim();if(t)u.searchParams.set('t',t);
-  const k=$('#lk');k.hidden=false;k.value=u.toString();k.select();try{document.execCommand('copy');$('#tmsg').textContent='Đã sao chép link. Gửi link này cho học viên.'}catch(e){}
+  const n=$('#f1').value.trim();if(!n){$('#tmsg').textContent='Enter the student’s name first.';return}
+  const url=openLink();
+  url.searchParams.set('s',n);
+  const teacher=$('#f2').value.trim();
+  if(teacher)url.searchParams.set('t',teacher);
+  copyLink(url);
+}
+async function copyLink(url){
+  const field=$('#lk'),status=$('#tmsg');
+  field.hidden=false;
+  field.value=url.href;
+  try{
+    if(!navigator.clipboard)throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(field.value);
+    status.textContent='Link copied. Send it to your student.';
+  }catch(e){
+    field.select();
+    status.textContent='Copy the selected link and send it to your student.';
+  }
 }
 function make(){
   const o={student:$('#f1').value.trim(),teacher:$('#f2').value.trim(),message:$('#f3').value.trim()};
-  if(!o.student){$('#tmsg').textContent='Bạn nhập tên học viên trước nhé.';return}
+  if(!o.student){$('#tmsg').textContent='Enter the student’s name first.';return}
   const json=JSON.stringify(o).replace(/</g,'\\u003c');
   const html='<!doctype html>\n'+SRC.replace(/\/\*FOR\*\/[\s\S]*?\/\*ENDFOR\*\//,()=>'/*'+'FOR*/'+json+'/*'+'ENDFOR*/');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   a.download='Sound-Lab-'+o.student.replace(/[\\/:*?"<>|]/g,'')+'.html';document.body.appendChild(a);a.click();a.remove();
-  $('#tmsg').textContent='Đã tạo file '+a.download;
+  $('#tmsg').textContent='Download started: '+a.download;
 }
 draw();
 track('open');

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study with Kiến Thành · Vietnamate</title>
+<meta name="description" content="Private Southern Vietnamese lessons with Kiến Thành. Explore lesson options and share what you want to learn.">
+<link rel="stylesheet" href="learn.css">
+<style>
+.intro.study{padding:clamp(22px,5vw,48px);border-radius:20px;background:radial-gradient(ellipse at 88% 60%,#b9e5fc 0%,transparent 62%),#eef6ff}
+.study h1{max-width:18ch}
+.study p{margin-bottom:0}
+[hidden]{display:none!important}
+.study .button{margin-top:16px}
+.student-notes,.benefits,.rates{display:grid;gap:14px;margin-top:16px}
+.benefits,.student-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.benefits article,.student-notes article,.rate{border:1px solid var(--edge);border-radius:14px;padding:18px}
+.benefits h3,.student-notes h3{margin-bottom:8px}
+.example-goals{margin-top:16px}
+.example-goals details{border-top:1px solid var(--edge);padding:10px 2px}
+.example-goals details p{margin:8px 0}
+.rates{grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0}
+.rate{display:flex;flex-direction:column;gap:6px;align-items:start}
+.rate.main-plan{background:#f2f9ff;border-color:#83b4d9}
+.rate.recommended{background:linear-gradient(135deg,#eaf7ff,#e5f0ff);border-color:#5591bc}
+.rate .price{font-size:1.35rem;font-weight:750;line-height:1.25}
+.rate .button{margin-top:auto}
+.rate .sub{margin-bottom:8px}
+.web-pricing{margin-top:18px}
+.web-pricing ul{padding-left:1.2em;margin:10px 0 0}
+.web-pricing li+li{margin-top:8px}
+.preply-link{display:inline-block;margin-top:6px;font-size:.94rem}
+#goals form{max-width:42rem;display:grid;gap:14px;margin-top:16px}
+#goals label{font-weight:675}
+#goals input,#goals select,#goals textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #829eb3;border-radius:8px;color:var(--ink);background:#fff;font:inherit}
+#goals textarea{resize:vertical}
+#message[hidden]{display:none}
+#message textarea{margin:12px 0 8px}
+@media(max-width:720px){.benefits,.student-notes{grid-template-columns:1fr}}
+@media(max-width:440px){.rates{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="wordmark" href="index.html">vietnamate<span>.</span></a>
+  <nav aria-label="Learning paths">
+    <a href="learn.html#a1">A1 course</a><a href="learn.html#heritage">Heritage Vietnamese</a><a href="sound-lab.html">Sound Lab</a>
+  </nav>
+</header>
+<main>
+  <section class="intro study" aria-labelledby="study-title">
+    <h1 id="study-title">Study with Kiến Thành</h1>
+    <p>Practise the Southern Vietnamese you want to use, from ordering lunch in Saigon to catching up with family. We'll work on the words, sounds and conversations that come up in your life.</p>
+    <a class="button primary" href="#booking-title">See lesson options</a>
+  </section>
+
+  <section class="section" aria-labelledby="includes-title">
+    <h2 id="includes-title">What you get in a private lesson</h2>
+    <div class="benefits">
+      <article><h3>A plan for your goal</h3><p>Start with a short conversation so Thành can see what you already know and plan what to practise next.</p></article>
+      <article><h3>Speaking practice with feedback</h3><p>Try a situation you actually face. Thành helps you work through the sounds or phrases that get in your way.</p></article>
+      <article><h3>Something to take away</h3><p>Review your lesson slides and use a short follow-up exercise between classes.</p></article>
+    </div>
+    <div class="example-goals" aria-label="See what you might practise">
+      <details><summary>If you’re starting from scratch</summary><p>Introduce yourself in two short lines and practise saying your name and where you’re from.</p><a href="learn.html#a1/introduce">Try the free introduction lesson</a></details>
+      <details><summary>If you want to speak with family</summary><p>Try answering <span lang="vi">“Ăn cơm chưa?”</span> in a way that keeps the conversation going.</p><a href="learn.html#heritage/a-meal-and-a-check-in">Try the free family conversation lesson</a></details>
+      <details><summary>If you’re going to Vietnam</summary><p>Order a drink, ask for less sugar, and practise a reply if the server asks a follow-up question.</p><a href="learn.html#a1/order">Try the free ordering lesson</a></details>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="booking-title">
+    <h2 id="booking-title">Book directly with Thành</h2>
+    <p class="sub">Private online lessons · 50 minutes each · USD</p>
+    <ul class="rates">
+      <li class="rate main-plan">
+        <h3>6 lessons</h3><p class="price">$126</p>
+        <p class="sub">$21 per lesson · 8 weeks from your first lesson</p>
+        <p>Work on one goal over several sessions, such as speaking more comfortably with family.</p>
+        <a class="button" data-option="6 lessons" href="#goals">Ask about 6 lessons</a>
+      </li>
+      <li class="rate recommended">
+        <h3>8 lessons</h3><p class="price">$160</p>
+        <p class="sub">$20 per lesson · 10 weeks from your first lesson</p>
+        <p>Build a weekly routine with more time to practise, get feedback, and try again.</p>
+        <a class="button primary" data-option="8 lessons" href="#goals">Ask about 8 lessons</a>
+      </li>
+      <li class="rate">
+        <h3>Single lesson</h3><p class="price">$23</p>
+        <p class="sub">One 50-minute session</p>
+        <p>Book one session to work on a specific question or sound.</p>
+        <a class="button" data-option="Single lesson" href="#goals">Ask about a single lesson</a>
+      </li>
+      <li class="rate">
+        <h3>12 lessons</h3><p class="price">$240</p>
+        <p class="sub">$20 per lesson · 14 weeks from your first lesson</p>
+        <p>Set aside time for a longer goal and revisit it across several topics.</p>
+        <a class="button" data-option="12 lessons" href="#goals">Ask about 12 lessons</a>
+      </li>
+    </ul>
+    <details class="web-pricing">
+      <summary>Payment, scheduling and cancellations</summary>
+      <ul>
+        <li>Confirm your schedule with Thành, then pay for the single lesson or package in advance. Your package starts on the date of your first lesson.</li>
+        <li>Message at least 24 hours before your lesson to move it to another available time within your package window. Changes with less notice and missed lessons count as one lesson. If something urgent happens, message Thành.</li>
+        <li>If Thành needs to reschedule, you keep the lesson credit and can extend your package window if needed.</li>
+        <li>If you end a package early, ask for a refund for your unused lessons before the package expires. Lessons already taken or counted under the 24-hour rule are deducted at your package rate.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="section" aria-labelledby="student-title">
+    <h2 id="student-title">What students value</h2>
+    <div class="student-notes">
+      <article><h3>Pronunciation at your pace</h3><p>Jie appreciated pronunciation practice tailored to a beginner and check-ins on the pace along the way.</p></article>
+      <article><h3>Notes you can revisit</h3><p>Mike valued a patient pace, clear explanations in English, and concise notes to review after class.</p></article>
+      <article><h3>Support for heritage learners</h3><p>Kamren felt understood as a heritage learner and appreciated practical feedback and help with homework.</p></article>
+    </div>
+    <p class="sub" style="margin-top:12px">Summaries of public student reviews.</p>
+    <p><a class="preply-link" href="https://preply.com/en/tutor/7636992" target="_blank" rel="noopener">Read reviews or book with Thành on Preply (opens in a new tab)</a></p>
+  </section>
+
+  <section class="section" id="goals" aria-labelledby="goals-title">
+    <h2 id="goals-title">Ask Thành about private lessons</h2>
+    <div id="contact-link" hidden>
+      <p class="sub">Share your goal and email so Thành can reply about lesson options and availability.</p>
+      <p><a class="button primary" id="inquiry-link">Open lesson inquiry form</a></p>
+    </div>
+    <div id="chat-inquiry">
+    <p class="sub">Already chatting with Thành? Prepare a message to send in your chat.</p>
+    <form id="goals-form">
+      <label>What should Thành call you?
+        <input name="learner" autocomplete="given-name" maxlength="40" required>
+      </label>
+      <label>What would you like to practise?
+        <select name="goal" required>
+          <option value="">Choose a goal</option>
+          <option>Start learning Vietnamese</option>
+          <option>Speak with family</option>
+          <option>Get ready for a trip to Vietnam</option>
+          <option>Improve pronunciation</option>
+          <option>Get more comfortable speaking</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Where are you starting? <small>(optional)</small>
+        <select name="level">
+          <option value="">Choose what sounds like you</option>
+          <option>I’m starting from scratch</option>
+          <option>I know a few words and phrases</option>
+          <option>I understand more than I can speak</option>
+          <option>I already hold basic conversations</option>
+        </select>
+      </label>
+      <label>Which option are you interested in?
+        <select name="option">
+          <option value="">I’m still deciding</option>
+          <option>Single lesson</option>
+          <option>6 lessons</option>
+          <option>8 lessons</option>
+          <option>12 lessons</option>
+          <option>Just sharing my goals</option>
+        </select>
+      </label>
+      <label>What times usually work for you? <small>(optional)</small>
+        <input name="availability" maxlength="120" placeholder="e.g. Sundays after 4 pm, Los Angeles">
+      </label>
+      <label>Anything else? <small>(optional)</small>
+        <textarea name="details" rows="3" maxlength="400" placeholder="For example, what you already know or which sounds feel tricky"></textarea>
+      </label>
+      <div><button class="button primary" type="submit">Make my message</button></div>
+    </form>
+    <div id="message" hidden>
+      <label for="preview">Your message</label>
+      <textarea id="preview" rows="5"></textarea>
+      <button class="button" type="button" id="copy">Copy message</button>
+      <p class="sub" id="copy-status" role="status"></p>
+    </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><span>Vietnamate · Southern Vietnamese with Kiến Thành</span><a href="index.html">Explore Vietnamate</a></footer>
+<script>
+const form = document.querySelector('#goals-form');
+const message = document.querySelector('#message');
+const preview = document.querySelector('#preview');
+const status = document.querySelector('#copy-status');
+// Add the responder links from the form setup once the public form is ready.
+const inquiryLinks = null;
+const inquiry = document.querySelector('#inquiry-link');
+if (inquiryLinks) {
+  inquiry.href = inquiryLinks.default;
+  document.querySelector('#contact-link').hidden = false;
+  document.querySelector('#chat-inquiry').hidden = true;
+}
+document.querySelectorAll('[data-option]').forEach(link => {
+  link.addEventListener('click', () => {
+    const option = link.dataset.option;
+    if (inquiryLinks) {
+      inquiry.href = inquiryLinks[option] || inquiryLinks.default;
+      inquiry.focus({ preventScroll: true });
+      return;
+    }
+    form.elements.option.value = option;
+    form.elements.learner.focus({ preventScroll: true });
+  });
+});
+
+form.elements.learner.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const learner = data.get('learner').trim();
+  if (!learner) {
+    form.elements.learner.setCustomValidity('Please enter the name you go by.');
+    form.elements.learner.reportValidity();
+    return;
+  }
+  const lines = ['Hi Thành! My name is ' + learner + '.', 'My goal: ' + data.get('goal') + '.'];
+  if (data.get('level')) lines.push('My current Vietnamese: ' + data.get('level') + '.');
+  if (data.get('option')) lines.push('I’m interested in: ' + data.get('option') + '.');
+  const availability = data.get('availability').trim();
+  if (availability) lines.push('My availability: ' + availability + '.');
+  const details = data.get('details').trim();
+  if (details) lines.push(details);
+  preview.value = lines.join('\n');
+  status.textContent = 'Review your message, then copy it into your chat with Thành.';
+  message.hidden = false;
+  preview.focus();
+});
+
+document.querySelector('#copy').addEventListener('click', async () => {
+  try {
+    if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(preview.value);
+    status.textContent = 'Copied. Paste your message into your chat with Thành.';
+  } catch (error) {
+    preview.focus();
+    preview.select();
+    status.textContent = 'Copy the selected text and paste it into your chat with Thành.';
+  }
+});
+</script>
+</body>
+</html>
