@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick practice · Vietnamate</title>
+<meta name="description" content="Short interactive Southern Vietnamese exercises for everyday conversations, with audio and cultural notes.">
+<link rel="stylesheet" href="learn.css">
+<style>
+.quick-hero{padding:clamp(20px,4.5vw,42px);border-radius:20px;background:radial-gradient(ellipse at 88% 20%,#bbeaff,transparent 64%),#edf7ff}
+.quick-hero h1{max-width:22ch}
+.quick-hero p{margin-top:12px;color:var(--sub)}
+.activity-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.activity-picker button{display:block;padding:10px 12px;text-align:left;border:1px solid var(--edge);border-radius:10px;background:#f7fbff;color:var(--navy);font-weight:680;min-height:62px}
+.activity-picker button[aria-pressed=true]{background:#deeffe;border-color:#72abd2}
+.activity-picker small{display:block;color:var(--sub);font-weight:550}
+.activity{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:16px}
+.activity>section{margin:0}
+.activity h2,.activity .pattern,.notes h2{margin-bottom:9px}
+.activity .scene-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.activity audio{display:block;width:100%;margin:8px 0}
+.activity [hidden]{display:none}
+.activity .builder{min-height:50px}
+.activity .builder button,.activity .tiles button{min-height:40px}
+.activity .tiles button:disabled{opacity:.48}
+.activity .note{margin-top:12px}
+.notes .section{margin-bottom:0}
+.notes summary{font-size:1.02rem}
+#answer-panel strong[lang=vi]{display:block;font-size:1.08rem}
+@media(max-width:730px){.activity{grid-template-columns:1fr}.activity-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.activity .scene-photo{aspect-ratio:16/8}}
+</style>
+<script src="quick-practice.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <a href="index.html" class="wordmark">vietnamate<span>.</span></a>
+  <nav aria-label="Learning paths"><a href="learn.html#a1">A1 course</a><a href="lessons.html#levels">A2–B2</a><a href="#notes">Language notes</a></nav>
+</header>
+<main>
+  <section class="quick-hero" aria-labelledby="quick-title">
+    <h1 id="quick-title">Quick practice</h1>
+    <p>Try one real-life exchange in Southern Vietnamese. Listen, try an answer, then say it out loud.</p>
+  </section>
+  <div id="activity-picker" class="activity-picker" role="group" aria-label="Choose an exercise"></div>
+  <div class="activity">
+    <section class="section" aria-labelledby="activity-title">
+      <h2 id="activity-title"></h2>
+      <p id="situation" class="sub"></p>
+      <p id="instruction" class="pattern"></p>
+      <div id="exercise"></div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <div id="answer-panel" hidden>
+        <strong id="sample" lang="vi"></strong>
+        <p id="translation" class="sub"></p>
+        <p class="note"><strong>Your turn.</strong> <span id="speaking"></span></p>
+        <div class="row"><button type="button" class="button primary" id="next">Try another exchange</button><a class="button" id="deeper">Open the full lesson</a></div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="listen-title">
+      <img id="scene-photo" class="scene-photo" alt="" width="640" height="480">
+      <h3 id="listen-title">Listen</h3>
+      <audio id="scene-audio" controls preload="none" aria-label="Vietnamese exercise recording"></audio>
+      <div class="row">
+        <button type="button" class="small-button" id="slow" aria-pressed="false">Listen slowly</button>
+        <button type="button" class="small-button" id="reply" hidden>Hear the reply</button>
+      </div>
+      <p class="sub" role="status" id="audio-status"></p>
+      <details><summary>Show the Vietnamese line</summary><p lang="vi" id="transcript"></p></details>
+    </section>
+  </div>
+  <section class="notes" id="notes" aria-labelledby="notes-title">
+    <div class="section"><h2 id="notes-title">Vietnamese in real life</h2><div id="note-list"></div></div>
+  </section>
+</main>
+<footer class="site-foot"><span>Vietnamate · Southern Vietnamese with Kiến Thành</span><a href="index.html">Explore Vietnamate</a></footer>
+</body>
+</html>

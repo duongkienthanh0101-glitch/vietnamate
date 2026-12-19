@@ -200,6 +200,7 @@ a:focus-visible{outline:3px solid #006eb4;outline-offset:4px}
 .front img{object-fit:cover;width:100%;height:100%;min-height:260px}
 .front-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
 .front-actions a{padding:9px 14px;border-radius:10px;text-decoration:none;background:#073f6c;color:#fff;font-weight:710}
+.front-actions .sample-link{background:#f4fbff;color:#084a71;box-shadow:inset 0 0 0 1px #96bcd7}
 .quick-listen-title,.path-section h2{margin:0 0 14px;font-size:clamp(1.6rem,4vw,2.65rem);line-height:1.04;letter-spacing:-.04em}
 .layout .quick-listen-title{margin:8px 0 12px}
 .picture img{object-fit:cover}
@@ -224,7 +225,7 @@ a:focus-visible{outline:3px solid #006eb4;outline-offset:4px}
 </style><div class="wrap"><header><b>vietnamate<i>.</i></b><nav class="front-nav" aria-label="Main navigation"><a href="study-with.html#trial">Trial lesson</a></nav></header><main><section class="front" aria-labelledby="main-title"><div class="front-copy"><p class="intro">SOUTHERN VIETNAMESE WITH KIẾN THÀNH</p>
 <h1 id="main-title">Vietnamese for real life.</h1>
 <p>Find the words to get around, catch up with family, and hold your own in a conversation.</p>
-<div class="front-actions"><a href="#paths">Choose a learning path</a></div></div>
+<div class="front-actions"><a href="#paths">Choose a learning path</a><a class="sample-link" href="quick-practice.html">Try a 3-minute practice</a></div></div>
 <img src="photos/academy/home-city.jpg" alt="A street market in Ho Chi Minh City" width="1040" height="780" fetchpriority="high"></section>
 <section class="resume" id="resume" aria-labelledby="resume-title" hidden>
 <div><h2 id="resume-title">Continue your Vietnamese</h2><p id="resume-detail"></p></div>
@@ -250,7 +251,7 @@ function paint(){if(!player)return;$('.track i').style.transform='scaleX('+(play
 function toggle(){if(!player.paused){player.pause();return}const a=player;if(a.ended)a.currentTime=0;a.play().catch(()=>{if(a===player)$('#error').textContent='Audio could not start. Tap Listen to try again.'})}
 function select(i,auto){cancelAnimationFrame(frame);if(player){player.onpause=player.onended=player.onplaying=null;player.pause()}const d=data[i];const dest=['learn.html#heritage','travel.html','learn.html#a1/routines'][i];const u=new URL(dest,location.href);u.search=location.search;$('#pathlink').href=u.href;$('#pathlink').textContent=['Explore Heritage Vietnamese →','Open the travel guide →','Learn to talk about a normal day →'][i];player=new Audio(d[7]);player.playbackRate=speed;player.preservesPitch=true;player.onplaying=()=>{$('.play').textContent='Ⅱ Pause';paint()};player.onpause=()=>{$('.play').textContent='▶ Listen';paint()};player.onended=()=>{$('.play').textContent='↻ Replay';paint()};$('#error').textContent='';$('.play').textContent='▶ Listen';$('#photo').src=d[6];$('#photo').alt=d[4];$('#context').textContent=d[1];$('.phrase').textContent=d[2];$('.translation').textContent=d[3];$('#note').textContent=d[5];$('details').open=false;document.querySelectorAll('.goal').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));$('.scene').classList.remove('enter');void $('.scene').offsetWidth;$('.scene').classList.add('enter');paint();if(auto)toggle()}
 for(const [i,d] of data.entries()){const b=document.createElement('button');b.className='goal';b.textContent=d[0];b.insertAdjacentHTML('beforeend','<span aria-hidden="true">↗</span>');b.onclick=()=>select(i,true);$('.goals').append(b)}
-$('.play').onclick=toggle;$('.speed').onclick=()=>{speed=speed===1?.8:1;$('.speed').textContent=speed===1?'Listen slowly':'Use original speed';$('.speed').setAttribute('aria-pressed',String(speed!==1));player.playbackRate=speed;if(player.paused)toggle()};select(0,false);document.querySelectorAll('.path-grid a').forEach(a=>{const u=new URL(a.href);u.search=location.search;a.href=u});function legacy(){if(['#who','#food','#hello','#numbers','#desk','#reply','#visit'].includes(location.hash))location.replace('lessons.html'+location.search+location.hash)}legacy();addEventListener('hashchange',legacy);
+$('.play').onclick=toggle;$('.speed').onclick=()=>{speed=speed===1?.8:1;$('.speed').textContent=speed===1?'Listen slowly':'Use original speed';$('.speed').setAttribute('aria-pressed',String(speed!==1));player.playbackRate=speed;if(player.paused)toggle()};select(0,false);document.querySelectorAll('.path-grid a, .front-actions .sample-link').forEach(a=>{const u=new URL(a.href);u.search=location.search;a.href=u});function legacy(){if(['#who','#food','#hello','#numbers','#desk','#reply','#visit'].includes(location.hash))location.replace('lessons.html'+location.search+location.hash)}legacy();addEventListener('hashchange',legacy);
 function showResume() {
   const academy=window.VietnamateAcademy;
   if(!academy)return;
