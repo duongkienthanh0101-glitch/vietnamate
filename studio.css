@@ -31,3 +31,7 @@
 .level-speaking{padding-left:1.3rem;margin:10px 0}
 .level-speaking li+li{margin-top:4px}
 .level-heading{align-items:flex-start}
+
+.level-recording{margin:15px 0;padding:12px 14px;border:1px solid #bfd4e5;border-radius:12px;background:#f3f9ff}
+.level-recording p{margin-top:5px}
+.level-recording audio[hidden]{display:none}

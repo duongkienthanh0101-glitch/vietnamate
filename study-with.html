@@ -12,6 +12,14 @@
 .study p{margin-bottom:0}
 [hidden]{display:none!important}
 .study .button{margin-top:16px}
+.trial{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;border:1px solid #abcce4;border-radius:18px;padding:clamp(18px,4vw,32px);margin:22px 0;scroll-margin-top:16px;background:radial-gradient(ellipse at 92% 5%,#caefff,transparent 70%),#f2f8ff}
+.trial-rate{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:9px 0}
+.trial-rate strong{font-size:1.85rem;color:var(--navy);letter-spacing:-.035em}
+.trial-outline{margin:0;padding-left:1.2em}
+.trial-outline li+li{margin-top:8px}
+.trial .row{margin-top:14px}
+.trial small{display:block;margin-top:9px;color:var(--sub)}
+@media(max-width:650px){.trial{grid-template-columns:1fr}}
 .student-notes,.benefits,.rates{display:grid;gap:14px;margin-top:16px}
 .benefits,.student-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .benefits article,.student-notes article,.rate{border:1px solid var(--edge);border-radius:14px;padding:18px}
@@ -51,7 +59,25 @@
   <section class="intro study" aria-labelledby="study-title">
     <h1 id="study-title">Study with Kiến Thành</h1>
     <p>Practise the Southern Vietnamese you want to use, from ordering lunch in Saigon to catching up with family. We'll work on the words, sounds and conversations that come up in your life.</p>
-    <a class="button primary" href="#booking-title">See lesson options</a>
+    <div class="row">
+      <a class="button primary" href="#trial">See the trial lesson</a>
+      <a class="button" href="#booking-title">See lesson packages</a>
+    </div>
+  </section>
+
+  <section class="trial" id="trial" aria-labelledby="trial-title">
+    <div>
+      <h2 id="trial-title">A 30-minute trial with Thành</h2>
+      <p class="trial-rate"><strong>$12</strong><span class="sub">USD · 30 minutes · Online</span></p>
+      <p>Try a short conversation based on why you’re learning Vietnamese.</p>
+      <div class="row"><a class="button primary" href="#goals" data-option="30-minute trial">Request a trial lesson</a></div>
+      <small>Thành confirms the time and payment details with you before the lesson.</small>
+    </div>
+    <ol class="trial-outline">
+      <li><strong>Tell Thành about your goal.</strong> A trip, a family conversation, or the sounds you want to practise.</li>
+      <li><strong>Try a short activity.</strong> Listen to a line, try a reply, and get feedback you can use.</li>
+      <li><strong>Get a next step.</strong> Leave with one phrase or exercise to practise on your own.</li>
+    </ol>
   </section>
 
   <section class="section" aria-labelledby="includes-title">
@@ -100,8 +126,8 @@
     <details class="web-pricing">
       <summary>Payment, scheduling and cancellations</summary>
       <ul>
-        <li>Confirm your schedule with Thành, then pay for the single lesson or package in advance. Your package starts on the date of your first lesson.</li>
-        <li>Message at least 24 hours before your lesson to move it to another available time within your package window. Changes with less notice and missed lessons count as one lesson. If something urgent happens, message Thành.</li>
+        <li>Confirm your schedule with Thành, then pay for the trial, single lesson, or package in advance. Your package starts on the date of your first package lesson.</li>
+        <li>Message at least 24 hours before your lesson to move it to another available time. For packages, the new time should fall within your package window. Changes with less notice and missed lessons count as one lesson. If something urgent happens, message Thành.</li>
         <li>If Thành needs to reschedule, you keep the lesson credit and can extend your package window if needed.</li>
         <li>If you end a package early, ask for a refund for your unused lessons before the package expires. Lessons already taken or counted under the 24-hour rule are deducted at your package rate.</li>
       </ul>
@@ -124,6 +150,7 @@
     <div id="contact-link" hidden>
       <p class="sub">Share your goal and email so Thành can reply about lesson options and availability.</p>
       <p><a class="button primary" id="inquiry-link">Open lesson inquiry form</a></p>
+      <p class="sub" id="inquiry-selection" hidden></p>
     </div>
     <div id="chat-inquiry">
     <p class="sub">Already chatting with Thành? Prepare a message to send in your chat.</p>
@@ -154,6 +181,7 @@
       <label>Which option are you interested in?
         <select name="option">
           <option value="">I’m still deciding</option>
+          <option>30-minute trial</option>
           <option>Single lesson</option>
           <option>6 lessons</option>
           <option>8 lessons</option>
@@ -196,7 +224,11 @@ document.querySelectorAll('[data-option]').forEach(link => {
   link.addEventListener('click', () => {
     const option = link.dataset.option;
     if (inquiryLinks) {
-      inquiry.href = inquiryLinks[option] || inquiryLinks.default;
+      const prefilled = Object.hasOwn(inquiryLinks, option);
+      inquiry.href = prefilled ? inquiryLinks[option] : inquiryLinks.default;
+      const selection = document.querySelector('#inquiry-selection');
+      selection.textContent = prefilled ? 'Selected · ' + option : 'Choose ' + option + ' in the form.';
+      selection.hidden = false;
       inquiry.focus({ preventScroll: true });
       return;
     }

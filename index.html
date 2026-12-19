@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vietnamate · Vietnamese for real life</title><link rel="stylesheet" href="learning-style.css"><style>/*Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vietnamate · Vietnamese for real life</title><link rel="stylesheet" href="learning-style.css"><script src="learn-data.js?v=20261219" defer></script><style>/*Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -211,14 +211,25 @@ a:focus-visible{outline:3px solid #006eb4;outline-offset:4px}
 .path-card:hover{border-color:#6e9fc4;background:#eaf6fe}
 .path-card:hover span{text-decoration:underline;text-underline-offset:3px}
 .front-credit{padding-left:8px}
+.resume[hidden]{display:none}
+.resume{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(110deg,#e8f7ff,#f5faff);border:1px solid #b4d1e5;border-radius:12px;padding:15px 18px;margin:0 0 22px}
+.resume h2{margin:0;font-family:inherit;font-size:1.15rem}
+.resume p{margin:3px 0 0;color:#405968}
+.resume-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.resume-actions a{color:#084a71;font-weight:700;text-underline-offset:3px}
+.resume-actions a:first-child{background:#073f6c;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none}
 .front-nav a{font-size:.95rem;color:#084a71;font-weight:650;text-underline-offset:3px}
 @media(max-width:720px){.front{grid-template-columns:1fr;margin-bottom:28px}.front img{aspect-ratio:16/8;min-height:0}.front-copy{padding:22px}.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:375px){.path-grid{grid-template-columns:1fr}.path-card{min-height:0}}
-</style><div class="wrap"><header><b>vietnamate<i>.</i></b><nav class="front-nav" aria-label="Main navigation"><a href="study-with.html">1–1 lessons</a></nav></header><main><section class="front" aria-labelledby="main-title"><div class="front-copy"><p class="intro">SOUTHERN VIETNAMESE WITH KIẾN THÀNH</p>
+</style><div class="wrap"><header><b>vietnamate<i>.</i></b><nav class="front-nav" aria-label="Main navigation"><a href="study-with.html#trial">Trial lesson</a></nav></header><main><section class="front" aria-labelledby="main-title"><div class="front-copy"><p class="intro">SOUTHERN VIETNAMESE WITH KIẾN THÀNH</p>
 <h1 id="main-title">Vietnamese for real life.</h1>
 <p>Find the words to get around, catch up with family, and hold your own in a conversation.</p>
 <div class="front-actions"><a href="#paths">Choose a learning path</a></div></div>
-<img src="photos/academy/home-city.jpg" alt="A street market in Ho Chi Minh City" width="1040" height="780" fetchpriority="high"></section><section class="layout" aria-label="Hear your first line"><section><h2 class="quick-listen-title">Hear your first line.</h2><p class="desc">Choose a situation to hear Thành’s voice and see the English meaning.</p><div class="goals" aria-label="Learning goals"></div></section><article class="scene"><div class="picture"><img id="photo" alt=""><small id="context"></small></div><div class="panel"><small>Listen & repeat</small><h2 class="phrase" lang="vi"></h2><p class="translation"></p><div class="actions"><button class="play">▶ Listen</button><button class="speed" aria-pressed="false">Listen slowly</button></div><div class="track"><i></i></div><p id="error" role="status"></p></div><details><summary>Thành’s note</summary><p id="note"></p></details><a id="pathlink"></a></article></section><section class="path-section" id="paths" aria-labelledby="paths-title">
+<img src="photos/academy/home-city.jpg" alt="A street market in Ho Chi Minh City" width="1040" height="780" fetchpriority="high"></section>
+<section class="resume" id="resume" aria-labelledby="resume-title" hidden>
+<div><h2 id="resume-title">Continue your Vietnamese</h2><p id="resume-detail"></p></div>
+<div class="resume-actions"><a id="resume-next" href="learn.html#a1">Continue A1</a><a id="resume-review" href="learn.html#review" hidden>Review saved words</a></div>
+</section><section class="layout" aria-label="Hear your first line"><section><h2 class="quick-listen-title">Hear your first line.</h2><p class="desc">Choose a situation to hear a Southern Vietnamese line and see the English meaning.</p><div class="goals" aria-label="Learning goals"></div></section><article class="scene"><div class="picture"><img id="photo" alt=""><small id="context"></small></div><div class="panel"><small>Listen & repeat</small><h2 class="phrase" lang="vi"></h2><p class="translation"></p><div class="actions"><button class="play">▶ Listen</button><button class="speed" aria-pressed="false">Listen slowly</button></div><div class="track"><i></i></div><p id="error" role="status"></p></div><details><summary>Thành’s note</summary><p id="note"></p></details><a id="pathlink"></a></article></section><section class="path-section" id="paths" aria-labelledby="paths-title">
 <h2 id="paths-title">Learning paths</h2>
 <div class="path-grid">
 <a class="path-card" href="learn.html#a1"><span>A1 course</span><small>Build your first sentences with words, grammar, and listening.</small></a>
@@ -234,10 +245,33 @@ a:focus-visible{outline:3px solid #006eb4;outline-offset:4px}
 <a class="path-card" href="lessons.html#desk"><span>My 1–1 practice</span><small>Return to a topic from your lessons with Thành.</small></a>
 </div>
 </section></main><footer>Vietnamate · Vietnamese lessons with Kiến Thành <a class="front-credit" href="learn.html#credits">Photo credits</a></footer></div>
-<script>const data=[["Family & relationships", "At home with Má", "Má nấu gì vậy?", "What are you cooking, Mom?", "Vietnamese bánh tét cooking over a fire", "At home, má is one way to say “Mom” in Southern Vietnamese.", "photos/academy/home-cooking.jpg", "studio-media/family.m4a"], ["Travel & daily life", "Dinner with a host", "Con ăn no rồi.", "I’m full already.", "A Tết meal prepared in Bến Tre", "Here you’re speaking to an older host who calls you con. Rồi tells them you’ve already had enough.", "photos/academy/home-host.jpg", "studio-media/deeper.m4a"], ["Language & culture", "A familiar hello", "Ba ăn cơm chưa?", "Dad, have you eaten yet?", "Family gathering over a Vietnamese meal", "A question about a meal can also be a way of checking in. Chưa asks “yet?”.", "photos/academy/home-family-table.jpg", "studio-media/culture.m4a"]],$=s=>document.querySelector(s);let player,speed=1,frame;
+<script>const data=[["Family & relationships", "At home with Má", "Má nấu gì vậy?", "What are you cooking, Mom?", "Vietnamese bánh tét cooking over a fire", "At home, má is one way to say “Mom” in Southern Vietnamese.", "photos/academy/home-cooking.jpg", "studio-media/family.m4a"], ["Travel & daily life", "Asking where to go", "Nhà vệ sinh ở đâu vậy?", "Where is the restroom?", "An intersection in Vietnam", "Ở đâu means “where”. Vậy gives this question a conversational feel.", "photos/nga-tu.jpg", "studio-media/course/0b2496179a0173fa53.m4a"], ["Language & culture", "A familiar hello", "Ba ăn cơm chưa?", "Dad, have you eaten yet?", "Family gathering over a Vietnamese meal", "A question about a meal can also be a way of checking in. Chưa asks “yet?”.", "photos/academy/home-family-table.jpg", "studio-media/culture.m4a"]],$=s=>document.querySelector(s);let player,speed=1,frame;
 function paint(){if(!player)return;$('.track i').style.transform='scaleX('+(player.duration?player.currentTime/player.duration:0)+')';if(!player.paused)frame=requestAnimationFrame(paint)}
 function toggle(){if(!player.paused){player.pause();return}const a=player;if(a.ended)a.currentTime=0;a.play().catch(()=>{if(a===player)$('#error').textContent='Audio could not start. Tap Listen to try again.'})}
 function select(i,auto){cancelAnimationFrame(frame);if(player){player.onpause=player.onended=player.onplaying=null;player.pause()}const d=data[i];const dest=['learn.html#heritage','travel.html','learn.html#a1/routines'][i];const u=new URL(dest,location.href);u.search=location.search;$('#pathlink').href=u.href;$('#pathlink').textContent=['Explore Heritage Vietnamese →','Open the travel guide →','Learn to talk about a normal day →'][i];player=new Audio(d[7]);player.playbackRate=speed;player.preservesPitch=true;player.onplaying=()=>{$('.play').textContent='Ⅱ Pause';paint()};player.onpause=()=>{$('.play').textContent='▶ Listen';paint()};player.onended=()=>{$('.play').textContent='↻ Replay';paint()};$('#error').textContent='';$('.play').textContent='▶ Listen';$('#photo').src=d[6];$('#photo').alt=d[4];$('#context').textContent=d[1];$('.phrase').textContent=d[2];$('.translation').textContent=d[3];$('#note').textContent=d[5];$('details').open=false;document.querySelectorAll('.goal').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));$('.scene').classList.remove('enter');void $('.scene').offsetWidth;$('.scene').classList.add('enter');paint();if(auto)toggle()}
 for(const [i,d] of data.entries()){const b=document.createElement('button');b.className='goal';b.textContent=d[0];b.insertAdjacentHTML('beforeend','<span aria-hidden="true">↗</span>');b.onclick=()=>select(i,true);$('.goals').append(b)}
 $('.play').onclick=toggle;$('.speed').onclick=()=>{speed=speed===1?.8:1;$('.speed').textContent=speed===1?'Listen slowly':'Use original speed';$('.speed').setAttribute('aria-pressed',String(speed!==1));player.playbackRate=speed;if(player.paused)toggle()};select(0,false);document.querySelectorAll('.path-grid a').forEach(a=>{const u=new URL(a.href);u.search=location.search;a.href=u});function legacy(){if(['#who','#food','#hello','#numbers','#desk','#reply','#visit'].includes(location.hash))location.replace('lessons.html'+location.search+location.hash)}legacy();addEventListener('hashchange',legacy);
+function showResume() {
+  const academy=window.VietnamateAcademy;
+  if(!academy)return;
+  const student=(new URLSearchParams(location.search).get('s')||'guest').slice(0,40);
+  const progress=academy.readProgress(student);
+  const complete=academy.units.filter(unit=>progress.done.includes(unit.id)).length;
+  const saved=Object.keys(progress.words).length;
+  const resume=$('#resume');
+  resume.hidden=!complete&&!saved&&!academy.units.some(unit=>unit.id===progress.last);
+  if(resume.hidden)return;
+  const next=academy.nextUnit(progress);
+  const url=new URL('learn.html'+(next?'#a1/'+next.id:'#check'),location.href);
+  url.search=location.search;
+  $('#resume-next').href=url.href;
+  $('#resume-next').textContent=next?'Continue A1':'Try the A1 progress check';
+  $('#resume-detail').textContent=next?next.title+' · '+complete+'/'+academy.units.length+' complete':'All '+academy.units.length+' A1 lessons complete';
+  const review=new URL('learn.html#review',location.href);
+  review.search=location.search;
+  $('#resume-review').href=review.href;
+  $('#resume-review').hidden=!saved;
+}
+addEventListener('DOMContentLoaded',showResume);
+addEventListener('pageshow',showResume);
 </script></html>

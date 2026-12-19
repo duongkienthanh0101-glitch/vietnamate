@@ -1004,6 +1004,84 @@
 
   let stopPracticeAudio;
 
+  function responseRecorder(panel, pauseExamples) {
+    const toggle=panel.querySelector('[data-record]');
+    const status=panel.querySelector('[data-record-status]');
+    const reply=panel.querySelector('audio');
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return null;
+    panel.hidden=false;
+    let enabled=true;
+    let microphone;
+    let take;
+    let recordingUrl;
+
+    function stopMicrophone() {
+      microphone?.getTracks().forEach(track => track.stop());
+      microphone=undefined;
+    }
+    function stopTake() {
+      if (take?.state==='recording') take.stop();
+      stopMicrophone();
+    }
+    reply.addEventListener('play',pauseExamples);
+    toggle.onclick=async()=>{
+      if (take?.state==='recording') {
+        stopTake();
+        return;
+      }
+      pauseExamples();
+      reply.pause();
+      toggle.disabled=true;
+      status.textContent='Waiting for microphone access…';
+      try {
+        const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        if (!enabled) {
+          stream.getTracks().forEach(track=>track.stop());
+          return;
+        }
+        microphone=stream;
+        take=new MediaRecorder(stream);
+        const chunks=[];
+        take.ondataavailable=event=>{if(event.data.size)chunks.push(event.data);};
+        take.onstop=()=>{
+          toggle.textContent='Record my reply';
+          if (!enabled) return;
+          if (!chunks.length) {
+            status.textContent='No audio was recorded. Try again.';
+            return;
+          }
+          if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+          recordingUrl=URL.createObjectURL(new Blob(chunks,{type:chunks[0].type || take.mimeType}));
+          reply.src=recordingUrl;
+          reply.hidden=false;
+          status.textContent='Play your reply back and compare it with the sample.';
+        };
+        take.onerror=()=>{
+          stopMicrophone();
+          toggle.textContent='Record my reply';
+          status.textContent='Recording was interrupted. Try again.';
+        };
+        take.start();
+        toggle.textContent='Stop recording';
+        status.textContent='Recording. Say your reply, then tap Stop recording.';
+      } catch {
+        stopMicrophone();
+        status.textContent='Microphone unavailable. You can still say your reply out loud and listen to the sample.';
+      } finally {
+        if (enabled) toggle.disabled=false;
+      }
+    };
+    return {
+      pause() {reply.pause();stopTake();},
+      dispose() {
+        enabled=false;
+        reply.pause();
+        stopTake();
+        if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+      }
+    };
+  }
+
   function showPractice(level, lesson, nextLesson) {
     const base = 'studio-media/levels/' + lesson.id + '/';
     const passed = completedLessons().includes(lesson.id);
@@ -1061,6 +1139,12 @@
           <p lang="vi">${esc(lesson.model[0])}</p><p class="mut">${esc(lesson.model[1])}</p>
           <button class="chip" type="button" data-clip="example" data-label="Sample reply">▶ Listen to the sample reply</button>
         </details>
+        <div class="level-recording" data-response hidden>
+          <button class="chip" type="button" data-record>Record my reply</button>
+          <p class="mut">Your recording stays in this lesson on this device.</p>
+          <p class="mut" role="status" data-record-status></p>
+          <audio controls class="level-audio" aria-label="Your recorded reply" hidden></audio>
+        </div>
         <button class="btn" type="button" data-finish>Mark practice complete</button>
         <p class="mut" role="status" data-progress>${passed?'✓ Already completed on this device.':''}</p>
         ${nextLesson ? `<a class="btn lite" href="${lessonLink(nextLesson)}">Next practice →</a>` : '<a class="btn lite" href="#levels">Back to all levels</a>'}
@@ -1075,10 +1159,15 @@
     let activeClip = '';
     let request = 0;
 
-    stopPracticeAudio = () => {
+    function pauseExamples() {
       request++;
       player.pause();
       clipPlayer.pause();
+    }
+    const response = responseRecorder(app.querySelector('[data-response]'),pauseExamples);
+    stopPracticeAudio = () => {
+      pauseExamples();
+      response?.dispose();
     };
     for (const audio of [player, clipPlayer]) {
       audio.preservesPitch = true;
@@ -1090,6 +1179,7 @@
     player.addEventListener('play', () => {
       request++;
       clipPlayer.pause();
+      response?.pause();
       message.textContent = 'Playing the full conversation.';
     });
     clipPlayer.addEventListener('ended', () => { message.textContent = 'Clip finished.'; });
@@ -1109,6 +1199,7 @@
         const currentRequest = ++request;
         const { clip, label } = button.dataset;
         player.pause();
+        response?.pause();
         if (clip !== activeClip) {
           activeClip = clip;
           clipPlayer.src = base + clip + '.m4a';

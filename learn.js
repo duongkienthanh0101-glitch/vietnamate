@@ -1,25 +1,12 @@
 (() => {
-  const {units, heritage, clips, photos, finalListen, finalReading} = window.VietnamateAcademy;
+  const {units, heritage, clips, photos, finalListen, finalReading, progressKey, readProgress, nextUnit} = window.VietnamateAcademy;
   const main = document.querySelector('#main');
   const status = document.querySelector('#audio-status');
   const params = new URLSearchParams(location.search);
   const student = (params.get('s') || 'guest').slice(0,40);
-  const storageKey = 'vietnamate:academy:v1:' + encodeURIComponent(student);
+  const storageKey = progressKey(student);
   const esc = value => String(value).replace(/[&<>"']/g,char => '&#' + char.charCodeAt(0) + ';');
-  function readProgress() {
-    const fallback={done:[],heritageDone:[],words:{},last:'',best:0,canDo:[]};
-    try {
-      const stored=JSON.parse(localStorage.getItem(storageKey) || '{}');
-      if (!stored || typeof stored !== 'object') return fallback;
-      return {
-        done:Array.isArray(stored.done)?stored.done:[], heritageDone:Array.isArray(stored.heritageDone)?stored.heritageDone:[],
-        words:stored.words&&typeof stored.words==='object'&&!Array.isArray(stored.words)?stored.words:{},
-        last:typeof stored.last==='string'?stored.last:'', best:Number(stored.best)||0,
-        canDo:Array.isArray(stored.canDo)?stored.canDo:[]
-      };
-    } catch { return fallback; }
-  }
-  let progress=readProgress();
+  const progress=readProgress(student);
   function save() {
     try {localStorage.setItem(storageKey,JSON.stringify(progress));return true;}
     catch {return false;}
@@ -74,7 +61,7 @@
   }
   function a1Home() {
     const complete=units.filter(u=>progress.done.includes(u.id)).length;
-    const next=units.find(u=>u.id===progress.last&&!progress.done.includes(u.id)) || units.find(u=>!progress.done.includes(u.id));
+    const next=nextUnit(progress);
     fill(`<section class="hero">
       <div><p class="overline">A1 · Start from zero</p><h1>Speak your first Vietnamese.</h1>
       <p>Start with a few words. Put them into a useful sentence, then try it in a real situation.</p>
@@ -216,6 +203,7 @@
     });
   }
   let reviewIndex=0;
+  let reviewDirection='speak';
   function showReview() {
     const entries=Object.entries(progress.words);
     if(!entries.length){
@@ -224,13 +212,40 @@
     }
     reviewIndex %= entries.length;
     const [vi,en]=entries[reviewIndex];
-    fill(`<div class="intro"><h1>Saved words</h1><p>Listen or say the word, then reveal the meaning.</p></div>
-      <section class="section review-card"><p class="overline">Word ${reviewIndex+1} of ${entries.length}</p><strong lang="vi">${esc(vi)}</strong>
-      <div class="row">${voice(vi)}${voice(vi,true)}</div><details><summary>Show meaning</summary><p>${esc(en)}</p></details>
+    const speak=reviewDirection==='speak';
+    fill(`<div class="intro"><h1>Saved words</h1></div>
+      <section class="section review-card" aria-label="Saved word practice">
+      <div class="row" aria-label="Review direction" role="group">
+        <button class="chip" type="button" data-review-mode="speak" aria-pressed="${speak}">Say the Vietnamese</button>
+        <button class="chip" type="button" data-review-mode="understand" aria-pressed="${!speak}">Recall the meaning</button>
+      </div>
+      <p class="overline">Word ${reviewIndex+1} of ${entries.length}</p>
+      <strong lang="${speak?'en':'vi'}">${esc(speak?en:vi)}</strong>
+      ${speak?'':`<div class="row">${voice(vi)}${voice(vi,true)}</div>`}
+      <details><summary>${speak?'Show Vietnamese':'Show English meaning'}</summary>
+        <p lang="${speak?'vi':'en'}">${esc(speak?vi:en)}</p>
+        ${speak?`<div class="row">${voice(vi)}${voice(vi,true)}</div>`:''}</details>
       <div class="row"><button class="button primary" type="button" data-review-next>Next word</button>
-      <button class="button" type="button" data-review-remove>I know this word</button></div></section>`);
-    main.querySelector('[data-review-next]').onclick=()=>{reviewIndex++;showReview();};
-    main.querySelector('[data-review-remove]').onclick=()=>{delete progress.words[vi];save();showReview();};
+      <button class="button" type="button" data-review-remove>Remove from saved words</button></div></section>`);
+    for(const button of main.querySelectorAll('[data-review-mode]')){
+      button.onclick=()=>{
+        if(player)player.pause();
+        reviewDirection=button.dataset.reviewMode;
+        showReview();
+        main.querySelector('[data-review-mode][aria-pressed=true]').focus();
+      };
+    }
+    main.querySelector('[data-review-next]').onclick=()=>{
+      if(player)player.pause();
+      reviewIndex++;
+      showReview();
+      main.querySelector('[data-review-next]').focus();
+    };
+    main.querySelector('[data-review-remove]').onclick=()=>{
+      if(player)player.pause();
+      delete progress.words[vi];save();showReview();
+      (main.querySelector('[data-review-remove]')||main.querySelector('a')).focus();
+    };
   }
   const canDo=[
     'Introduce myself and say where I live.',
