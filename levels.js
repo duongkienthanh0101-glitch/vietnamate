@@ -964,6 +964,9 @@
 ];
   for (const group of levels) {
     group.lessons.push(...(window.VietnamateNewLessons?.[group.level] || []));
+    for (const lesson of group.lessons) {
+      lesson.audio = window.VietnamateApprovedAudio?.[lesson.id];
+    }
   }
   if (typeof V === 'undefined') {
     window.VietnamateLevelCatalog = levels.map(({level, lessons}) => ({
@@ -985,7 +988,7 @@
 
   const lessonLink = lesson => '#practice-' + lesson.id;
   const lessonImage = lesson => lesson.image
-    ? `<img class="level-image" src="${esc(lesson.image)}" alt="${esc(lesson.imageAlt)}" width="640" height="480" loading="lazy">`
+    ? `<img class="level-image" src="${esc(lesson.image)}" alt="${esc(lesson.imageAlt)}" width="640" height="480" loading="lazy" decoding="async" data-scene="${esc(lesson.id)}">`
     : '';
 
   function showLevels(selected) {
@@ -1123,7 +1126,9 @@
           </details>
           <p class="mut" data-audio-message role="status"></p>
         </section>
-        ${lessonImage(lesson)}
+        ${lesson.image ? `<figure class="level-visual">${lessonImage(lesson)}
+          ${lesson.imageSource ? `<figcaption><a href="${esc(lesson.imageSource)}" class="level-text-link">${lesson.imageCredit ? 'Photo by ' + esc(lesson.imageCredit) : 'Photo on Pexels'}</a></figcaption>` : ''}
+        </figure>` : ''}
       </div>
       <section class="level-section">
         <details>
@@ -1157,9 +1162,11 @@
           <summary>Try a second turn</summary>
           <p lang="vi"><strong>${esc(lesson.followUp[0])}</strong></p>
           <p class="mut">${esc(lesson.followUp[1])}</p>
+          ${listenButton(audioFiles.followUp, 'Follow-up question')}
           <p>${esc(lesson.followUp[2])}</p>
           <details><summary>Show a possible reply</summary>
             <p lang="vi">${esc(lesson.followUp[3])}</p><p class="mut">${esc(lesson.followUp[4])}</p>
+            ${listenButton(audioFiles.followUpReply, 'Follow-up reply')}
           </details>
         </details>` : ''}
         <div class="level-recording" data-response hidden>

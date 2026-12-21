@@ -12,7 +12,7 @@
     "instruction": "Listen to the exchange, then put the customer’s first line in order.",
     "vi": "Chị ơi, cho em một ly cà phê sữa đá.",
     "en": "Excuse me, I’d like an iced coffee with condensed milk, please.",
-    "audio": "studio-media/ordering-a-drink.mp3",
+    "audio": "studio-media/levels-approved/quick-order-coffee/dialogue.m4a",
     "parts": [
       "một ly cà phê sữa đá.",
       "Chị ơi,",
@@ -51,7 +51,7 @@
     "instruction": "Listen to the exchange. How much does the drink cost?",
     "vi": "Ba mươi lăm ngàn em.",
     "en": "Thirty-five thousand đồng.",
-    "audio": "studio-media/listening-for-prices.mp3",
+    "audio": "studio-media/levels-approved/quick-cafe-price/dialogue.m4a",
     "options": [
       "15,000 đồng",
       "35,000 đồng",
@@ -78,7 +78,9 @@
     "photo": "photos/academy/heritage-meal.jpg",
     "alt": "A Vietnamese family meal",
     "scene": "Má calls around dinnertime. You’ve already eaten and want to keep talking.",
-    "instruction": "Read what Má says, then choose a reply you could say.",
+    "instruction": "Listen to Má, then choose a reply you could say.",
+    "audio": "studio-media/levels-approved/quick-family-check-in/line-1.m4a",
+    "replyAudio": "studio-media/levels-approved/quick-family-check-in/line-2.m4a",
     "vi": "Con ăn cơm chưa? Má có để phần cho con.",
     "en": "Have you eaten yet? I saved you a portion.",
     "vietnameseOptions": true,
@@ -109,7 +111,8 @@
     "photo": "photos/academy/level-maybe.jpg",
     "alt": "A woman looking at her phone in a café",
     "scene": "You’re booking a table. You ask Mai whether she can come.",
-    "instruction": "Read Mai’s reply. What has she actually agreed to?",
+    "instruction": "Listen to Mai’s reply. What has she actually agreed to?",
+    "audio": "studio-media/levels-approved/polite-maybe/line-2.m4a",
     "vi": "Để chị coi lại nha. Dạo này má chị hay mệt, nên chị chưa dám hứa. Mấy đứa cứ đặt trước đi.",
     "en": "Let me check. My mom hasn’t been feeling great lately, so I can’t promise yet. Go ahead and book.",
     "options": [
@@ -119,7 +122,7 @@
     ],
     "answer": 1,
     "success": "Chưa dám hứa leaves her answer open. Cứ đặt trước tells you what you can do now.",
-    "retry": "Look for chưa dám hứa and what she asks you to do with the booking.",
+    "retry": "Listen for chưa dám hứa and what she asks you to do with the booking.",
     "say": "Reply as the organizer. Tell her you’ll book for people who have confirmed and ask when she might know.",
     "destination": "lessons.html#practice-polite-maybe",
     "note": [

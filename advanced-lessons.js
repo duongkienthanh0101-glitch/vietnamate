@@ -74,7 +74,11 @@ window.VietnamateNewLessons = {
         "Pick a new place and confirm where you’ll collect the parcel.",
         "Dạ được anh. Anh gửi ở lễ tân giùm em. Tối em ghé lấy.",
         "Yes, please leave it at reception. I’ll pick it up tonight."
-      ]
+      ],
+      "image": "photos/advanced/pick-up-a-parcel.jpg",
+      "imageAlt": "A delivery rider carries goods on a Vietnamese street",
+      "imageSource": "https://www.pexels.com/photo/motorbike-delivery-on-a-busy-street-in-vietnam-29756709/",
+      "imageCredit": "Nguyễn Thành Nhơn"
     },
     {
       "id": "left-my-bag-in-the-car",
@@ -149,7 +153,11 @@ window.VietnamateNewLessons = {
         "Confirm the time and meeting point, or offer another time.",
         "Dạ được. Nửa tiếng nữa em đợi anh ở đầu hẻm nha.",
         "Yes. I’ll wait for you at the alley entrance in half an hour."
-      ]
+      ],
+      "image": "photos/advanced/left-my-bag-in-the-car.jpg",
+      "imageAlt": "Black back seats visible through an open car door",
+      "imageSource": "https://www.pexels.com/photo/black-seats-in-car-17710774/",
+      "imageCredit": ""
     },
     {
       "id": "book-a-haircut",
@@ -224,7 +232,11 @@ window.VietnamateNewLessons = {
         "Accept eight or ask for another day.",
         "Dạ được chị. Vậy chị đặt cho em tám giờ nha.",
         "Eight is fine. Could you hold that time for me?"
-      ]
+      ],
+      "image": "photos/advanced/book-a-haircut.jpg",
+      "imageAlt": "A barber trims a client’s hair in a Vietnamese barbershop",
+      "imageSource": "https://www.pexels.com/photo/traditional-vietnamese-barbershop-experience-40301784/",
+      "imageCredit": ""
     }
   ],
   "B1": [
@@ -321,7 +333,11 @@ window.VietnamateNewLessons = {
         "Say what you can arrange and when you’ll give a firm answer.",
         "Để mình hỏi xem ai nhận được giờ cuối. Nếu tìm được người thì trước năm giờ mình nhắn bạn nha.",
         "I’ll ask who can cover the last hour. If I find someone, I’ll message you before five."
-      ]
+      ],
+      "image": "photos/advanced/switch-a-work-shift.jpg",
+      "imageAlt": "A barista working behind the counter in a Vietnamese café",
+      "imageSource": "https://www.pexels.com/photo/barista-preparing-drinks-in-a-vietnamese-cafe-31845770/",
+      "imageCredit": "Nguyễn Tiến Thịnh"
     },
     {
       "id": "check-a-double-charge",
@@ -416,7 +432,11 @@ window.VietnamateNewLessons = {
         "Acknowledge you may have missed the order and say how you’ll check.",
         "Dạ, để em hỏi lại bạn em coi có gọi thêm hông. Anh chờ em chút nha.",
         "Let me ask my friend whether they ordered another one. Could you give me a moment?"
-      ]
+      ],
+      "image": "photos/advanced/check-a-double-charge.jpg",
+      "imageAlt": "Two diners handling payment at a restaurant table",
+      "imageSource": "https://www.pexels.com/photo/two-people-paying-at-a-restaurant-6816381/",
+      "imageCredit": ""
     },
     {
       "id": "talk-to-a-noisy-neighbor",
@@ -511,7 +531,11 @@ window.VietnamateNewLessons = {
         "Agree to the exception or propose a compromise that still lets you sleep.",
         "Dạ, mười giờ rưỡi tắt thì được chị. Từ mười giờ chị vặn nhỏ trước giùm em nha.",
         "Turning it off at ten thirty works. Could you turn it down from ten first?"
-      ]
+      ],
+      "image": "photos/advanced/talk-to-a-noisy-neighbor.jpg",
+      "imageAlt": "A residential alley in Ho Chi Minh City",
+      "imageSource": "https://www.pexels.com/photo/h-m-sai-gon-27834843/",
+      "imageCredit": ""
     }
   ],
   "B2": [
@@ -609,7 +633,11 @@ window.VietnamateNewLessons = {
         "Make a clear request in a friendly tone, with a reason and an alternative.",
         "Bạn ơi, bạn gỡ tấm đó giùm mình được hông? Có người trong hình muốn giữ riêng. Mình gửi bạn tấm khác đăng được nha.",
         "Could you take that photo down? Someone in it wants to keep it private. I can send you a different one to post."
-      ]
+      ],
+      "image": "photos/advanced/share-a-photo-with-care.jpg",
+      "imageAlt": "A person takes a photo of a family meal on their phone",
+      "imageSource": "https://www.pexels.com/photo/unrecognizable-person-taking-photo-of-family-dinner-on-smartphone-5638701/",
+      "imageCredit": ""
     },
     {
       "id": "give-honest-feedback-to-a-friend",
@@ -704,7 +732,11 @@ window.VietnamateNewLessons = {
         "Acknowledge the concern and suggest a fast test with a deadline.",
         "Em hiểu anh muốn làm sớm. Mình thử ngay cuối tuần này, tới Chủ nhật coi phản hồi rồi quyết định bước kế tiếp nha.",
         "I get that you want to start quickly. Let’s test it this weekend and use Sunday’s feedback to decide what to do next."
-      ]
+      ],
+      "image": "photos/advanced/give-honest-feedback-to-a-friend.jpg",
+      "imageAlt": "A vendor prepares coffee at a Vietnamese street stall",
+      "imageSource": "https://www.pexels.com/photo/vietnamese-street-coffee-vendor-at-work-36847799/",
+      "imageCredit": ""
     },
     {
       "id": "discuss-moving-with-parents",
@@ -799,7 +831,11 @@ window.VietnamateNewLessons = {
         "Acknowledge the preference without agreeing to wait. Propose a date for the next discussion.",
         "Dạ, con biết ba muốn chắc chắn. Con chưa muốn đợi thêm một năm. Chủ nhật con có đủ thông tin rồi mình ngồi tính kỹ nha ba.",
         "I know you want to be sure. I don’t want to wait another year yet. I’ll have the details on Sunday. Can we sit down and go through them then?"
-      ]
+      ],
+      "image": "photos/advanced/discuss-moving-with-parents.jpg",
+      "imageAlt": "A family talks together on a porch in Vietnam",
+      "imageSource": "https://www.pexels.com/photo/a-family-spending-time-together-at-home-8154146/",
+      "imageCredit": ""
     }
   ]
 };

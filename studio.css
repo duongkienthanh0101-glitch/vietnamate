@@ -31,6 +31,13 @@
 .level-speaking{padding-left:1.3rem;margin:10px 0}
 .level-speaking li+li{margin-top:4px}
 .level-intro-full{grid-template-columns:1fr}
+.level-visual{margin:0;min-width:0}
+.level-visual figcaption{font-size:.78rem;margin-top:5px;padding-left:1px;color:#435b70}
+.level-image[data-scene="book-a-haircut"]{object-position:center 35%}
+.level-image[data-scene="pick-up-a-parcel"]{object-position:center 58%}
+.level-image[data-scene="switch-a-work-shift"]{object-position:center 54%}
+.level-image[data-scene="talk-to-a-noisy-neighbor"]{object-position:center 63%}
+@media(max-width:650px){.level-visual .level-image{aspect-ratio:16/9;max-height:240px}}
 .level-intro .level-transcript{margin-bottom:0;text-align:left}
 .level-intro details,.level-follow-up details{text-align:left}
 .level-transcript details{margin-top:5px}
