@@ -206,7 +206,7 @@ a:focus-visible{outline:3px solid #006eb4;outline-offset:4px}
 .picture img{object-fit:cover}
 .path-section{padding:0 0 30px;scroll-margin-top:16px}
 .path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .path-card{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:104px;padding:14px 15px;background:#f5faff;border:1px solid #bdcedb;border-bottom:2px solid #91b8d5;border-radius:10px;font-weight:680;color:#084a71;text-decoration:none}
 .path-card small{font-size:.88rem;font-weight:400;color:#405968}
 .path-card:hover{border-color:#6e9fc4;background:#eaf6fe}
@@ -242,11 +242,12 @@ a:focus-visible{outline:3px solid #006eb4;outline-offset:4px}
 <section class="path-section" aria-labelledby="practice-title">
 <h2 id="practice-title">Practice tools</h2>
 <div class="path-grid tool-grid">
+<a class="path-card" href="vocab.html"><span>Vocabulary</span><small>Find words by topic and level, listen, and save them.</small></a>
 <a class="path-card" href="sound-lab.html"><span>Sound Lab</span><small>Listen, record, and compare your pronunciation.</small></a>
 <a class="path-card" href="lessons.html#desk"><span>My 1–1 practice</span><small>Return to a topic from your lessons with Thành.</small></a>
 <a class="path-card" href="progress.html"><span>My progress</span><small>See completed lessons and share an update with Thành.</small></a>
 </div>
-</section></main><footer>Vietnamate · Vietnamese lessons with Kiến Thành <a class="front-credit" href="learn.html#credits">Photo credits</a></footer></div>
+</section></main><footer>Vietnamate · Vietnamese lessons with Kiến Thành <a class="front-credit" href="https://docs.google.com/forms/d/e/1FAIpQLSf6m58kWdK7_lp_xDzCUMQeTFoxDa_ER4xdjAjz6DM5VcdTPA/viewform?hl=en">Give feedback</a> · <a class="front-credit" href="learn.html#credits">Photo credits</a></footer></div>
 <script>const data=[["Family & relationships", "At home with Má", "Má nấu gì vậy?", "What are you cooking, Mom?", "Vietnamese bánh tét cooking over a fire", "At home, má is one way to say “Mom” in Southern Vietnamese.", "photos/academy/home-cooking.jpg", "studio-media/family.m4a"], ["Travel & daily life", "Asking where to go", "Nhà vệ sinh ở đâu vậy?", "Where is the restroom?", "An intersection in Vietnam", "Ở đâu means “where”. Vậy gives this question a conversational feel.", "photos/nga-tu.jpg", "studio-media/course/0b2496179a0173fa53.m4a"], ["Language & culture", "A familiar hello", "Ba ăn cơm chưa?", "Dad, have you eaten yet?", "Family gathering over a Vietnamese meal", "A question about a meal can also be a way of checking in. Chưa asks “yet?”.", "photos/academy/home-family-table.jpg", "studio-media/culture.m4a"]],$=s=>document.querySelector(s);let player,speed=1,frame;
 function paint(){if(!player)return;$('.track i').style.transform='scaleX('+(player.duration?player.currentTime/player.duration:0)+')';if(!player.paused)frame=requestAnimationFrame(paint)}
 function toggle(){if(!player.paused){player.pause();return}const a=player;if(a.ended)a.currentTime=0;a.play().catch(()=>{if(a===player)$('#error').textContent='Audio could not start. Tap Listen to try again.'})}

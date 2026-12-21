@@ -288,7 +288,7 @@ function pick(i){const q=Q.list[Q.i];if(q.done)return;q.done=1;const ok=q.o[i]==
  document.querySelectorAll('.opt').forEach((b,j)=>{if(q.o[j]===q.a)b.classList.add('r');else if(j===i)b.classList.add('w')});say(q.viOptions||q.reply?q.o[i]:q.s);
  const originalQuiz=Q;setTimeout(()=>{q.done=0;if(Q!==originalQuiz||!document.querySelector('#game'))return;Q.i++;ask()},ok?1100:2200)}
 function route(){const clip=$('.listening-practice audio');if(clip)clip.pause();run++;if(cur)cur.pause();const k=location.hash.slice(1);if(!k||!V[k]){location.replace('index.html'+location.search);return}(V[k])();if(NAME)document.querySelectorAll('a[data-s]').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+'?s='+encodeURIComponent(NAME));scrollTo(0,0);if(V[k])track('lesson',{module:k})}
-</script><script src="studio.js"></script><script src="levels.js?v=20261220"></script><script>addEventListener('hashchange',route);route();
+</script><script src="studio.js"></script><script src="levels.js?v=20261222"></script><script>addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>

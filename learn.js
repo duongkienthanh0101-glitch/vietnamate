@@ -214,7 +214,7 @@
   function showReview() {
     const entries=Object.entries(progress.words);
     if(!entries.length){
-      fill('<div class="intro"><h1>Saved words</h1><p>Use Save next to a word in A1 or Heritage Vietnamese to practise it here later.</p></div><a class="button primary" href="#a1">Open the A1 course</a>');
+      fill('<div class="intro"><h1>Saved words</h1><p>Use Save in Vocabulary or next to a word in your course to practise it here later.</p></div><a class="button primary" href="#a1">Open the A1 course</a>');
       return;
     }
     reviewIndex %= entries.length;

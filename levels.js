@@ -964,7 +964,8 @@
 ];
   if (typeof V === 'undefined') {
     window.VietnamateLevelCatalog = levels.map(({level, lessons}) => ({
-      level, ids: lessons.map(lesson => lesson.id)
+      level, ids: lessons.map(lesson => lesson.id),
+      lessons: lessons.map(({id, vocab}) => ({id, vocab}))
     }));
     return;
   }
@@ -1154,7 +1155,7 @@
         <button class="btn" type="button" data-finish>Mark practice complete</button>
         <p class="mut" role="status" data-progress>${passed?'✓ Already completed on this device.':''}</p>
         ${nextLesson ? `<a class="btn lite" href="${lessonLink(nextLesson)}">Next practice →</a>` : '<a class="btn lite" href="#levels">Back to all levels</a>'}
-        <p class="mut level-note">Want feedback on your reply? <a class="level-text-link" href="study-with.html#goals">Ask Thành about private lessons</a>.</p>
+        <p class="mut level-note">Want feedback on your reply? <a class="level-text-link" href="study-with.html#goals">Ask Thành about private lessons</a>. <a class="level-text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf6m58kWdK7_lp_xDzCUMQeTFoxDa_ER4xdjAjz6DM5VcdTPA/viewform?hl=en&amp;usp=pp_url&amp;entry.513181119=A2%E2%80%93B2%20practice">Give feedback on this practice</a>.</p>
       </section>`;
 
     const player = app.querySelector('.level-audio');
@@ -1197,6 +1198,12 @@
         for (const option of speeds) {
           option.classList.toggle('on', option === speed);
           option.setAttribute('aria-pressed', String(option === speed));
+        }
+        if (speed.dataset.rate !== '1' && player.paused) {
+          if (player.ended) player.currentTime = 0;
+          player.play().catch(() => {
+            message.textContent = 'Audio could not start. Tap Play to try again.';
+          });
         }
       };
     }

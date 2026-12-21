@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vietnamese vocabulary · Vietnamate</title>
+<meta name="description" content="Build your Vietnamese vocabulary by topic, from everyday words to more nuanced phrases.">
+<link rel="stylesheet" href="learn.css">
+<style>
+.vocab-hero{padding:clamp(20px,5vw,44px);border-radius:20px;background:radial-gradient(ellipse at 90% 10%,#bceaff,transparent 60%),#eff8ff}
+.vocab-hero p{margin-top:12px;max-width:52ch}
+.vocab-hero .row,.vocab-controls label{margin-top:14px}
+.vocab-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end}
+.vocab-controls div{display:grid;gap:4px;min-width:min(13rem,100%)}
+.vocab-controls label{font-weight:680}
+.vocab-controls select{min-height:42px;padding:7px 9px;font:inherit;color:var(--ink);background:white;border:1px solid #829eb3;border-radius:8px}
+.vocab-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
+.vocab-list li{border:1px solid var(--edge);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.vocab-list li p:first-child{font-weight:760;font-size:1.18rem}
+.vocab-list .row{margin-top:auto}
+.vocab-list a{font-size:.88rem}
+#word-status{min-height:1.5em;margin:10px 0}
+</style>
+<script src="learn-data.js?v=20261219" defer></script>
+<script src="levels.js?v=20261222" defer></script>
+<script src="vocab.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <a class="wordmark" href="index.html" data-learner>vietnamate<span>.</span></a>
+  <nav aria-label="Learning tools">
+    <a href="learn.html#a1" data-learner>A1 course</a>
+    <a href="quick-practice.html" data-learner>Quick Practice</a>
+    <a href="progress.html" data-learner>My progress</a>
+  </nav>
+</header>
+<main>
+  <section class="vocab-hero" aria-labelledby="vocab-title">
+    <h1 id="vocab-title">Vocabulary</h1>
+    <p class="sub">Pick a topic and level. Listen to a word, save it if it’s useful, then try it in a lesson or conversation.</p>
+    <div class="row"><a href="learn.html#review" data-learner class="button">Review saved words</a></div>
+  </section>
+  <section class="section" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Find words by topic</h2>
+    <div class="vocab-controls">
+      <div><label for="topic">Topic</label><select id="topic"></select></div>
+      <div><label for="level">Level</label><select id="level"></select></div>
+    </div>
+    <p class="sub" id="word-status" role="status"></p>
+    <ul class="vocab-list" id="word-list"></ul>
+    <div class="row" style="margin-top:16px">
+      <a class="button primary" id="use-words" href="learn.html#a1">Start a lesson on this topic</a>
+      <a class="button" href="quick-practice.html" data-learner>Try Quick Practice</a>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><span>Vietnamate · Southern Vietnamese with Kiến Thành</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSf6m58kWdK7_lp_xDzCUMQeTFoxDa_ER4xdjAjz6DM5VcdTPA/viewform?hl=en&amp;usp=pp_url&amp;entry.513181119=Vocabulary">Give feedback</a><a href="index.html" data-learner>Explore Vietnamate</a></footer>
+</body>
+</html>

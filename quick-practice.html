@@ -28,14 +28,21 @@
 .notes summary{font-size:1.02rem}
 #answer-panel strong[lang=vi]{display:block;font-size:1.08rem}
 #transcript{white-space:pre-line}
+#review-mistakes{scroll-margin-top:12px}
+#review-mistakes[hidden],#answer-panel [hidden]{display:none}
+#review-options{margin-top:8px}
+#follow-up{border:1px solid var(--edge);border-radius:10px;padding:12px;margin:13px 0;min-width:0}
+#follow-up legend{font-weight:680}
+.price-card{display:grid;grid-template-columns:auto 1fr;gap:4px 13px;align-items:baseline;background:#eff7ff;padding:10px 12px;border-radius:8px;margin:12px 0}
+.price-card strong{font-size:1.25rem;color:var(--navy)}
 @media(max-width:730px){.activity{grid-template-columns:1fr}.activity-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.activity .scene-photo{aspect-ratio:16/8}}
 </style>
-<script src="quick-practice.js?v=20261220" defer></script>
+<script src="quick-practice.js?v=20261222" defer></script>
 </head>
 <body>
 <header class="site-head">
   <a href="index.html" class="wordmark">vietnamate<span>.</span></a>
-  <nav aria-label="Learning paths"><a href="learn.html#a1">A1 course</a><a href="lessons.html#levels">A2–B2</a><a href="#notes">Language notes</a></nav>
+  <nav aria-label="Learning paths"><a href="learn.html#a1">A1 course</a><a href="lessons.html#levels">A2–B2</a><a href="vocab.html">Vocabulary</a><a href="#notes">Language notes</a></nav>
 </header>
 <main>
   <section class="quick-hero" aria-labelledby="quick-title">
@@ -43,6 +50,11 @@
     <p>Try one real-life exchange in Southern Vietnamese. Listen, try an answer, then say it out loud.</p>
   </section>
   <div id="activity-picker" class="activity-picker" role="group" aria-label="Choose an exercise"></div>
+  <section class="section" id="review-mistakes" aria-labelledby="review-title" hidden>
+    <h2 id="review-title">Review my mistakes</h2>
+    <p class="sub">Try an exchange again. A correct first attempt clears it from this list.</p>
+    <div class="row" id="review-options"></div>
+  </section>
   <div class="activity">
     <section class="section" aria-labelledby="activity-title">
       <h2 id="activity-title"></h2>
@@ -53,8 +65,9 @@
       <div id="answer-panel" hidden>
         <strong id="sample" lang="vi"></strong>
         <p id="translation" class="sub"></p>
+        <aside class="price-card" id="price-note" hidden><strong>35k</strong><span>On a menu, this means 35,000 ₫. The seller says <span lang="vi">ba mươi lăm ngàn</span>.</span></aside>
         <p class="note"><strong>Your turn.</strong> <span id="speaking"></span></p>
-        <div class="row"><button type="button" class="button primary" id="next">Try another exchange</button><a class="button" id="deeper">Open the full lesson</a></div>
+        <div class="row"><button type="button" class="button primary" id="next">Try another exchange</button><a class="button" id="deeper">Open the full lesson</a><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSf6m58kWdK7_lp_xDzCUMQeTFoxDa_ER4xdjAjz6DM5VcdTPA/viewform?hl=en&amp;usp=pp_url&amp;entry.513181119=Quick%20Practice">Give feedback</a></div>
       </div>
     </section>
     <section class="section" aria-labelledby="listen-title">

@@ -1,6 +1,7 @@
 (() => {
   const cards = [
   {
+    "id": "order-coffee",
     "title": "Order a coffee to go",
     "level": "A1",
     "mode": "Build the line",
@@ -24,7 +25,12 @@
     ],
     "success": "Chị ơi gets her attention. Cho em is the request, followed by what you’d like.",
     "retry": "Listen for who the customer calls first, then the request.",
-    "say": "Make your own order. Swap cà phê sữa đá for trà đá, then say if it’s for here or to go.",
+    "say": "Switch roles. Ask Em uống ở đây hay mang đi? like the server. Then order again and swap cà phê sữa đá for trà đá.",
+    "followUp": {
+      "prompt": "The server asks where you’ll drink it. You want it to go. What do you say?",
+      "options": ["Dạ, ở đây chị.", "Dạ, mang đi chị.", "Dạ, em tính tiền."],
+      "answer": 1
+    },
     "destination": "learn.html#a1/order",
     "note": [
       "Why is em “I” here?",
@@ -34,13 +40,14 @@
     "transcript": "Chị ơi, cho em một ly cà phê sữa đá.\nEm uống ở đây hay mang đi?\nDạ, mang đi chị."
   },
   {
+    "id": "cafe-price",
     "title": "Catch the café price",
     "level": "A2",
     "mode": "Listen for a detail",
     "kind": "choice",
     "photo": "photos/ca-phe.jpg",
     "alt": "Vietnamese coffee",
-    "scene": "At a café, a customer asks how much a drink costs.",
+    "scene": "At the register, the customer asks how much a drink costs.",
     "instruction": "Listen to the exchange. How much does the drink cost?",
     "vi": "Ba mươi lăm ngàn em.",
     "en": "Thirty-five thousand đồng.",
@@ -63,6 +70,7 @@
     "transcript": "Anh ơi, ly này bao nhiêu vậy anh?\nBa mươi lăm ngàn em.\nDạ, em gửi anh."
   },
   {
+    "id": "family-check-in",
     "title": "Reply when Má checks in",
     "level": "A2",
     "mode": "Choose a reply",
@@ -87,7 +95,7 @@
     "replyText": "Dạ, con ăn rồi. Má ăn chưa?",
     "replyEnglish": "Yes, I’ve eaten. Have you eaten, Mom?",
     "say": "Now answer again and add what you ate.",
-    "destination": "learn.html#heritage/a-meal-and-a-check-in",
+    "destination": "lessons.html#practice-family-voice-note",
     "note": [
       "A meal question can open a conversation",
       "Ăn cơm chưa? can be a way to check in with someone. Here Má also says she saved a portion, so it’s worth answering the meal question as well.",
@@ -95,6 +103,7 @@
     ]
   },
   {
+    "id": "polite-maybe",
     "title": "Hear what’s still undecided",
     "level": "B2",
     "mode": "Read the tone",
@@ -131,8 +140,42 @@
   const slow = byId('slow');
   const reply = byId('reply');
   const notes = byId('note-list');
+  const params = new URLSearchParams(location.search);
+  const student = (params.get('s') || 'guest').slice(0, 40);
+  const reviewKey = 'vietnamate:quick-review:v1:' + encodeURIComponent(student);
   let current = 0;
   let change = 0;
+  const mistakes = readMistakes();
+
+  function readMistakes() {
+    try {
+      const entries = JSON.parse(localStorage.getItem(reviewKey) || '[]');
+      return new Set(Array.isArray(entries) ? entries.filter(id => cards.some(card => card.id === id)) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function renderReview() {
+    const options = byId('review-options');
+    options.replaceChildren();
+    byId('review-mistakes').hidden = !mistakes.size;
+    cards.forEach((card, i) => {
+      if (!mistakes.has(card.id)) return;
+      const retry = button(card.title, 'button');
+      retry.onclick = () => {
+        showCard(i, true);
+        byId('activity-title').scrollIntoView({block:'start'});
+      };
+      options.append(retry);
+    });
+  }
+
+  function saveReview() {
+    try { localStorage.setItem(reviewKey, JSON.stringify([...mistakes])); }
+    catch { /* The current page can still show this session’s mistakes. */ }
+    renderReview();
+  }
 
   function button(text, css) {
     const result = document.createElement('button');
@@ -144,8 +187,7 @@
 
   function linkInSite(path) {
     const url = new URL(path, location.href);
-    const student = new URLSearchParams(location.search).get('s');
-    if (student) url.searchParams.set('s', student);
+    if (params.has('s')) url.searchParams.set('s', student);
     return url.href;
   }
 
@@ -161,6 +203,7 @@
   function showCard(index, focus) {
     current = index;
     const card = cards[index];
+    let madeMistake = false;
     change++;
     exercise.replaceChildren();
     feedback.textContent = '';
@@ -175,7 +218,11 @@
     byId('sample').textContent = card.replyText || card.vi;
     byId('translation').textContent = card.replyEnglish || card.en;
     byId('speaking').textContent = card.say;
-    byId('deeper').href = linkInSite(card.destination);
+    const fullLesson = byId('deeper');
+    fullLesson.href = linkInSite(card.destination);
+    fullLesson.textContent = card.id === 'family-check-in' ? 'Record a family reply' : 'Open the full lesson';
+    byId('price-note').hidden = card.id !== 'cafe-price';
+    byId('next').textContent = card.id === 'order-coffee' ? 'Go to the register' : 'Try another exchange';
     player.pause();
     player.src = card.audio;
     player.playbackRate = 1;
@@ -191,11 +238,52 @@
     } : null;
     [...picker.children].forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
 
+    function rememberMistake() {
+      madeMistake = true;
+      mistakes.add(card.id);
+      saveReview();
+    }
+
     function correct() {
-      feedback.textContent = card.success;
+      const cleared = !madeMistake && mistakes.delete(card.id);
+      if (cleared) saveReview();
+      feedback.textContent = card.success + (cleared ? ' Cleared from your review list.' : '');
       byId('answer-panel').hidden = false;
       if (card.replyAudio) reply.hidden = false;
       byId('next').focus({ preventScroll: true });
+    }
+
+    function checkReply() {
+      const followUp = card.followUp;
+      if (!followUp) {
+        correct();
+        return;
+      }
+      const field = document.createElement('fieldset');
+      field.id = 'follow-up';
+      const caption = document.createElement('legend');
+      caption.textContent = followUp.prompt;
+      field.append(caption);
+      const choices = followUp.options.map((text, i) => {
+        const choice = button(text, 'option');
+        choice.lang = 'vi';
+        choice.onclick = () => {
+          if (i !== followUp.answer) {
+            choice.classList.add('wrong');
+            rememberMistake();
+            feedback.textContent = 'Listen again for the difference between ở đây and mang đi.';
+            return;
+          }
+          choice.classList.add('correct');
+          choices.forEach(item => { item.disabled = true; });
+          correct();
+        };
+        return choice;
+      });
+      field.append(...choices);
+      exercise.append(field);
+      feedback.textContent = 'Order complete. Now answer the server’s question.';
+      choices[0].focus({preventScroll:true});
     }
 
     if (card.kind === 'build') {
@@ -244,11 +332,12 @@
       reset.onclick = () => { chosen.length = 0; feedback.textContent = ''; render(); parts[0].focus(); };
       check.onclick = () => {
         if (!card.order.every((part, i) => part === chosen[i])) {
+          rememberMistake();
           feedback.textContent = card.retry;
           return;
         }
         exercise.querySelectorAll('button').forEach(item => { item.disabled = true; });
-        correct();
+        checkReply();
       };
     } else {
       const choices = card.options.map((text, i) => {
@@ -257,6 +346,7 @@
         choice.onclick = () => {
           if (i !== card.answer) {
             choice.classList.add('wrong');
+            rememberMistake();
             feedback.textContent = card.retry;
             return;
           }
@@ -312,6 +402,11 @@
   });
   player.addEventListener('playing', () => { audioStatus.textContent = ''; });
   player.addEventListener('error', () => { audioStatus.textContent = 'Audio could not load. Open the Vietnamese line below.'; });
+  document.querySelectorAll('.site-head a[href]:not([href^="#"])').forEach(anchor => {
+    anchor.href = linkInSite(anchor.getAttribute('href'));
+  });
   byId('next').onclick = () => showCard((current + 1) % cards.length, true);
-  showCard(0, false);
+  const requested = cards.findIndex(card => card.id === params.get('practice'));
+  renderReview();
+  showCard(requested < 0 ? 0 : requested, false);
 })();
