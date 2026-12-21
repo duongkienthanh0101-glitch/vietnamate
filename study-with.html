@@ -148,13 +148,12 @@
 
   <section class="section" id="goals" aria-labelledby="goals-title">
     <h2 id="goals-title">Ask Thành about private lessons</h2>
-    <div id="contact-link" hidden>
-      <p class="sub">Share your goal and email so Thành can reply about lesson options and availability.</p>
-      <p><a class="button primary" id="inquiry-link">Open lesson inquiry form</a></p>
-      <p class="sub" id="inquiry-selection" hidden></p>
+    <div id="contact-link">
+      <p class="sub">Share your name, email and learning goal. Thành will reply by email about your lesson request.</p>
+      <p><a class="button primary" id="inquiry-link" href="https://docs.google.com/forms/d/e/1FAIpQLSePMfQA4Xx-g2YTUYfQ6D4Gvfp2eQJomo9-gT6aivjeQgSNjQ/viewform?hl=en">Open lesson inquiry form</a></p>
     </div>
-    <div id="chat-inquiry">
-    <p class="sub">Already chatting with Thành? Prepare a message to send in your chat.</p>
+    <details id="chat-inquiry">
+    <summary>Already chatting with Thành? Prepare a message</summary>
     <form id="goals-form">
       <label>What should Thành call you?
         <input name="learner" autocomplete="given-name" maxlength="40" required>
@@ -204,7 +203,7 @@
       <button class="button" type="button" id="copy">Copy message</button>
       <p class="sub" id="copy-status" role="status"></p>
     </div>
-    </div>
+    </details>
   </section>
 </main>
 <footer class="site-foot"><span>Vietnamate · Southern Vietnamese with Kiến Thành</span><a href="index.html">Explore Vietnamate</a></footer>
@@ -213,29 +212,12 @@ const form = document.querySelector('#goals-form');
 const message = document.querySelector('#message');
 const preview = document.querySelector('#preview');
 const status = document.querySelector('#copy-status');
-// Add the published Google Forms responder links when verified.
-const inquiryLinks = null;
-const inquiry = document.querySelector('#inquiry-link');
-if (inquiryLinks) {
-  inquiry.href = inquiryLinks.default;
-  document.querySelector('#contact-link').hidden = false;
-  document.querySelector('#chat-inquiry').hidden = true;
-}
+const inquiryUrl = document.querySelector('#inquiry-link').href;
 document.querySelectorAll('[data-option]').forEach(link => {
-  link.addEventListener('click', () => {
-    const option = link.dataset.option;
-    if (inquiryLinks) {
-      const prefilled = Object.hasOwn(inquiryLinks, option);
-      inquiry.href = prefilled ? inquiryLinks[option] : inquiryLinks.default;
-      const selection = document.querySelector('#inquiry-selection');
-      selection.textContent = prefilled ? 'Selected · ' + option : 'Choose ' + option + ' in the form.';
-      selection.hidden = false;
-      inquiry.focus({ preventScroll: true });
-      return;
-    }
-    form.elements.option.value = option;
-    form.elements.learner.focus({ preventScroll: true });
-  });
+  const url = new URL(inquiryUrl);
+  url.searchParams.set('usp', 'pp_url');
+  url.searchParams.set('entry.213836042', link.dataset.option);
+  link.href = url.href;
 });
 
 form.elements.learner.addEventListener('input', event => event.target.setCustomValidity(''));
