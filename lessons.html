@@ -49,7 +49,7 @@ footer{margin-top:70px;font-size:13px;color:var(--mut)}
 .photo-credits summary{cursor:pointer}
 .photo-credits a{text-decoration:underline}
 </style><link rel="stylesheet" href="learning-style.css">
-<link rel="stylesheet" href="studio.css?v=20261219"></head>
+<link rel="stylesheet" href="studio.css?v=20261223"></head>
 <body>
 <div class="wrap">
 <nav><a class="logo" href="#">vietnamate<i>.</i></a><div class="nl"><a href="#desk">1–1 practice</a><a href="#visit">Visit Vietnam</a><a href="sound-lab.html" data-s>Sound Lab</a><a href="progress.html" data-s>My progress</a></div></nav>
@@ -288,7 +288,7 @@ function pick(i){const q=Q.list[Q.i];if(q.done)return;q.done=1;const ok=q.o[i]==
  document.querySelectorAll('.opt').forEach((b,j)=>{if(q.o[j]===q.a)b.classList.add('r');else if(j===i)b.classList.add('w')});say(q.viOptions||q.reply?q.o[i]:q.s);
  const originalQuiz=Q;setTimeout(()=>{q.done=0;if(Q!==originalQuiz||!document.querySelector('#game'))return;Q.i++;ask()},ok?1100:2200)}
 function route(){const clip=$('.listening-practice audio');if(clip)clip.pause();run++;if(cur)cur.pause();const k=location.hash.slice(1);if(!k||!V[k]){location.replace('index.html'+location.search);return}(V[k])();if(NAME)document.querySelectorAll('a[data-s]').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+'?s='+encodeURIComponent(NAME));scrollTo(0,0);if(V[k])track('lesson',{module:k})}
-</script><script src="studio.js"></script><script src="levels.js?v=20261222"></script><script>addEventListener('hashchange',route);route();
+</script><script src="studio.js"></script><script src="advanced-lessons.js?v=20261223"></script><script src="levels.js?v=20261223"></script><script>addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>

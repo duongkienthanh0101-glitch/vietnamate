@@ -78,10 +78,9 @@
     "photo": "photos/academy/heritage-meal.jpg",
     "alt": "A Vietnamese family meal",
     "scene": "Má calls around dinnertime. You’ve already eaten and want to keep talking.",
-    "instruction": "Listen to Má, then choose a reply you could say.",
+    "instruction": "Read what Má says, then choose a reply you could say.",
     "vi": "Con ăn cơm chưa? Má có để phần cho con.",
     "en": "Have you eaten yet? I saved you a portion.",
-    "audio": "studio-media/course/8d00451bf41c08942c.m4a",
     "vietnameseOptions": true,
     "options": [
       "Dạ, con ăn rồi. Má ăn chưa?",
@@ -91,7 +90,6 @@
     "answer": 0,
     "success": "Con ăn rồi answers Má’s question. Má ăn chưa? turns the conversation back to her.",
     "retry": "You’ve already eaten. Which reply says that before asking Má about her meal?",
-    "replyAudio": "studio-media/course/3254ce2922fed0e869.m4a",
     "replyText": "Dạ, con ăn rồi. Má ăn chưa?",
     "replyEnglish": "Yes, I’ve eaten. Have you eaten, Mom?",
     "say": "Now answer again and add what you ate.",
@@ -104,17 +102,16 @@
   },
   {
     "id": "polite-maybe",
-    "title": "Hear what’s still undecided",
+    "title": "What’s still undecided?",
     "level": "B2",
     "mode": "Read the tone",
     "kind": "choice",
     "photo": "photos/academy/level-maybe.jpg",
     "alt": "A woman looking at her phone in a café",
     "scene": "You’re booking a table. You ask Mai whether she can come.",
-    "instruction": "Listen for what Mai actually confirms.",
+    "instruction": "Read Mai’s reply. What has she actually agreed to?",
     "vi": "Để chị coi lại nha. Dạo này má chị hay mệt, nên chị chưa dám hứa. Mấy đứa cứ đặt trước đi.",
     "en": "Let me check. My mom hasn’t been feeling great lately, so I can’t promise yet. Go ahead and book.",
-    "audio": "studio-media/levels/polite-maybe/line-2.m4a",
     "options": [
       "She’s coming and wants you to book a seat.",
       "She’s unsure and says to go ahead with the booking.",
@@ -122,7 +119,7 @@
     ],
     "answer": 1,
     "success": "Chưa dám hứa leaves her answer open. Cứ đặt trước tells you what you can do now.",
-    "retry": "Listen for chưa dám hứa and what she asks you to do with the booking.",
+    "retry": "Look for chưa dám hứa and what she asks you to do with the booking.",
     "say": "Reply as the organizer. Tell her you’ll book for people who have confirmed and ask when she might know.",
     "destination": "lessons.html#practice-polite-maybe",
     "note": [
@@ -212,7 +209,10 @@
     byId('situation').textContent = card.scene;
     byId('instruction').textContent = card.instruction;
     byId('transcript').textContent = card.transcript || card.vi;
-    byId('transcript').closest('details').open = false;
+    const hasAudio = Boolean(card.audio);
+    byId('transcript').closest('details').open = !hasAudio;
+    byId('listen-title').textContent = hasAudio ? 'Listen' : 'Read the line';
+    player.hidden = slow.hidden = !hasAudio;
     byId('scene-photo').alt = card.alt;
     byId('scene-photo').src = card.photo;
     byId('sample').textContent = card.replyText || card.vi;
@@ -224,7 +224,11 @@
     byId('price-note').hidden = card.id !== 'cafe-price';
     byId('next').textContent = card.id === 'order-coffee' ? 'Go to the register' : 'Try another exchange';
     player.pause();
-    player.src = card.audio;
+    if (hasAudio) player.src = card.audio;
+    else {
+      player.removeAttribute('src');
+      player.load();
+    }
     player.playbackRate = 1;
     slow.setAttribute('aria-pressed', 'false');
     slow.textContent = 'Listen slowly';

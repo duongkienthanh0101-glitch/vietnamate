@@ -30,6 +30,14 @@
 .level-count,.level-note{font-size:.9rem;margin-top:8px}
 .level-speaking{padding-left:1.3rem;margin:10px 0}
 .level-speaking li+li{margin-top:4px}
+.level-intro-full{grid-template-columns:1fr}
+.level-intro .level-transcript{margin-bottom:0;text-align:left}
+.level-intro details,.level-follow-up details{text-align:left}
+.level-transcript details{margin-top:5px}
+.level-gloss{padding:8px 0}
+.level-gloss .mut{display:block}
+.level-follow-up{background:#eff7ff;border:1px solid #bfd4e5;border-radius:12px;padding:12px;margin:12px 0}
+.level-follow-up p{margin:8px 0}
 .level-heading{align-items:flex-start}
 
 .level-recording{margin:15px 0;padding:12px 14px;border:1px solid #bfd4e5;border-radius:12px;background:#f3f9ff}

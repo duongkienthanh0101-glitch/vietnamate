@@ -4,11 +4,11 @@
   const params = new URLSearchParams(location.search);
   const student = (params.get('s') || 'guest').slice(0, 40);
   const topics = [
-    {title:'Cafés and markets', key:'food', units:['order','shop'], practice:['at-the-fruit-stall','wrong-order']},
-    {title:'Family and daily life', key:'family', units:['family','routines'], practice:['family-voice-note','tet-family-questions','vietnamese-at-home-and-away']},
-    {title:'Getting around', key:'directions', units:['directions','help'], practice:['find-the-pickup','weekend-street','when-a-place-goes-viral']},
-    {title:'Time and plans', key:'plans', units:['time','likes'], practice:['change-plans','polite-maybe']},
-    {title:'Places to stay', key:'rooms', units:['home'], practice:['leave-my-bag','room-over-the-street']},
+    {title:'Cafés and markets', key:'food', units:['order','shop'], practice:['at-the-fruit-stall','wrong-order','check-a-double-charge']},
+    {title:'Family and daily life', key:'family', units:['family','routines'], practice:['family-voice-note','tet-family-questions','vietnamese-at-home-and-away','share-a-photo-with-care','discuss-moving-with-parents']},
+    {title:'Getting around', key:'directions', units:['directions','help'], practice:['find-the-pickup','weekend-street','when-a-place-goes-viral','pick-up-a-parcel','left-my-bag-in-the-car']},
+    {title:'Time and plans', key:'plans', units:['time','likes'], practice:['change-plans','polite-maybe','book-a-haircut','switch-a-work-shift','give-honest-feedback-to-a-friend']},
+    {title:'Places to stay', key:'rooms', units:['home'], practice:['leave-my-bag','room-over-the-street','talk-to-a-noisy-neighbor']},
     {title:'Meeting people', key:'introductions', units:['introduce'], practice:[]}
   ];
   const names = {A1:'A1 · First words', A2:'A2 · Everyday phrases', B1:'B1 · More specific phrases', B2:'B2 · Nuance and opinions'};
@@ -37,9 +37,9 @@
     for (const group of catalog) {
       const lessons = group.lessons.filter(item => topic.practice.includes(item.id));
       if (!lessons.length) continue;
-      rows[group.level] = lessons.flatMap(({id, vocab}) => vocab.map(([vi, en], index) => ({
+      rows[group.level] = lessons.flatMap(({id, vocab, words}) => vocab.map(([vi, en], index) => ({
         vi, en, source: 'lessons.html#practice-' + id,
-        audio: 'studio-media/levels/' + id + '/word-' + (index + 1) + '.m4a'
+        audio: words?.[index] || ''
       })));
     }
     return rows;

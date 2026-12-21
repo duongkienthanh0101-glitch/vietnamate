@@ -962,10 +962,13 @@
     ]
   }
 ];
+  for (const group of levels) {
+    group.lessons.push(...(window.VietnamateNewLessons?.[group.level] || []));
+  }
   if (typeof V === 'undefined') {
     window.VietnamateLevelCatalog = levels.map(({level, lessons}) => ({
       level, ids: lessons.map(lesson => lesson.id),
-      lessons: lessons.map(({id, vocab}) => ({id, vocab}))
+      lessons: lessons.map(({id, vocab, audio}) => ({id, vocab, words: audio?.words}))
     }));
     return;
   }
@@ -981,14 +984,16 @@
   }
 
   const lessonLink = lesson => '#practice-' + lesson.id;
-  const lessonImage = lesson => `<img class="level-image" src="${lesson.image}" alt="${esc(lesson.imageAlt)}" width="640" height="480" loading="lazy">`;
+  const lessonImage = lesson => lesson.image
+    ? `<img class="level-image" src="${esc(lesson.image)}" alt="${esc(lesson.imageAlt)}" width="640" height="480" loading="lazy">`
+    : '';
 
   function showLevels(selected) {
     const completed = completedLessons();
     const visible = selected ? levels.filter(level => level.level === selected) : levels;
     const choices = [[null,'All levels'],...levels.map(level => [level.level,level.level])];
-    app.innerHTML = head('Choose your level','Southern Vietnamese listening and speaking') +
-      `<p class="lead">Pick a situation. Listen, check what you understood, then try a reply in your own words.</p>
+    app.innerHTML = head('Choose your level','Everyday Southern Vietnamese') +
+      `<p class="lead">Pick a situation, check what each person means, and try a reply in your own words.</p>
       <nav class="level-filter" aria-label="Filter practice by level">
         ${choices.map(([value,label]) => `<a class="chip ${value===selected?'on':''}" href="#${value?'levels-'+value.toLowerCase():'levels'}"${value===selected?' aria-current="page"':''}>${label}</a>`).join('')}
       </nav>
@@ -1005,8 +1010,7 @@
             </a>`).join('')}</div>
         </section>`).join('')}
       </div>
-      <p class="mut" style="margin-top:24px">New to Vietnamese? <a class="level-text-link" href="${routeLink('learn.html#a1')}">Start the A1 course</a>.</p>
-      <p class="mut level-note">Practice audio uses <a class="level-text-link" href="https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo">synthetic Vietnamese voices from VieNeu-TTS</a>.</p>`;
+      <p class="mut" style="margin-top:24px">New to Vietnamese? <a class="level-text-link" href="${routeLink('learn.html#a1')}">Start the A1 course</a>.</p>`;
   }
 
   let stopPracticeAudio;
@@ -1073,7 +1077,7 @@
         status.textContent='Recording. Say your reply, then tap Stop recording.';
       } catch {
         stopMicrophone();
-        status.textContent='Microphone unavailable. You can still say your reply out loud and listen to the sample.';
+        status.textContent='Microphone unavailable. You can still say your reply out loud and check it against the example.';
       } finally {
         if (enabled) toggle.disabled=false;
       }
@@ -1090,40 +1094,43 @@
   }
 
   function showPractice(level, lesson, nextLesson) {
-    const base = 'studio-media/levels/' + lesson.id + '/';
+    const audioFiles = lesson.audio || {};
+    const canListen = Boolean(audioFiles.dialogue);
+    const listenButton = (file, label) => file
+      ? `<button class="chip" type="button" data-clip="${esc(file)}" data-label="${esc(label)}">▶ Listen to ${esc(label.toLowerCase())}</button>`
+      : '';
     const passed = completedLessons().includes(lesson.id);
     app.innerHTML = `<div class="top level-heading"><a class="back" href="#levels-${level.level.toLowerCase()}" aria-label="Back to ${level.level} practice">←</a>
       <div><h2>${esc(lesson.title)}</h2><p class="mut">${level.level} · ${esc(lesson.subtitle)}</p></div></div>
-      <div class="level-intro">
+      <div class="level-intro${lesson.image ? '' : ' level-intro-full'}">
         <section class="big level-section" aria-labelledby="dialogue-title">
-          <h3 id="dialogue-title">Listen to the conversation</h3>
-          <p class="mut">${lesson.focus ? esc(lesson.focus) : 'Listen once before opening the transcript. Replay at a slower speed if needed.'}</p>
-          <audio class="level-audio" controls preload="metadata" src="${base}dialogue.m4a" aria-label="Conversation audio"></audio>
+          <h3 id="dialogue-title">${canListen ? 'Listen to the conversation' : 'Read the conversation'}</h3>
+          <p class="mut">${esc(lesson.focus ? (canListen ? lesson.focus : lesson.focus.replace(/^Listen for /, 'Look for ')) : (canListen ? 'Listen once before opening the transcript.' : 'Read the Vietnamese exchange first. Show English for a line when you need it.'))}</p>
+          ${canListen ? `<audio class="level-audio" controls preload="metadata" src="${esc(audioFiles.dialogue)}" aria-label="Conversation audio"></audio>
           <div class="row" role="group" aria-label="Audio controls">
             <button class="chip on" type="button" data-rate="1" aria-pressed="true">Original speed</button>
             <button class="chip" type="button" data-rate="0.8" aria-pressed="false">Listen slowly</button>
-          </div>
-          <p class="mut">Southern Vietnamese practice audio · Synthetic voices</p>
+          </div>` : ''}
+          <details${canListen ? '' : ' open'}>
+            <summary>Vietnamese conversation</summary>
+            <ol class="level-transcript">
+            ${lesson.lines.map(([speaker,vi,en],i) => `<li>
+              <strong>${esc(speaker)}</strong>
+              <p lang="vi">${esc(vi)}</p>
+              <details><summary>Show English</summary><p class="mut">${esc(en)}</p></details>
+              ${listenButton(audioFiles.lines?.[i], 'Line ' + (i+1))}
+            </li>`).join('')}</ol>
+          </details>
           <p class="mut" data-audio-message role="status"></p>
         </section>
         ${lessonImage(lesson)}
       </div>
       <section class="level-section">
         <details>
-          <summary>Show transcript and translation</summary>
-          <ol class="level-transcript">
-          ${lesson.lines.map(([speaker,vi,en],i) => `<li>
-            <strong>${esc(speaker)} <span class="mut">· Line ${i+1}</span></strong>
-            <p lang="vi">${esc(vi)}</p><p class="mut">${esc(en)}</p>
-            <button class="chip" type="button" data-clip="line-${i+1}" data-label="Line ${i+1}">▶ Listen to line ${i+1}</button>
-          </li>`).join('')}</ol>
-        </details>
-        <details>
           <summary>Useful Vietnamese phrases</summary>
           <ul class="level-phrases">
-            ${lesson.vocab.map(([vi,en],i) => `<li><button class="li" type="button" data-clip="word-${i+1}" data-label="Phrase ${i+1}">
-              <span><b lang="vi">${esc(vi)}</b><span>${esc(en)}</span></span><i aria-hidden="true">▶</i>
-            </button></li>`).join('')}
+            ${lesson.vocab.map(([vi,en],i) => `<li class="level-gloss"><b lang="vi">${esc(vi)}</b>
+              <span class="mut">${esc(en)}</span> ${listenButton(audioFiles.words?.[i], 'Phrase ' + (i+1))}</li>`).join('')}
           </ul>
         </details>
         ${lesson.note ? `<details>
@@ -1144,8 +1151,17 @@
         ${lesson.checklist ? `<ul class="level-speaking">${lesson.checklist.map(item => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
         <details><summary>Show one possible reply</summary>
           <p lang="vi">${esc(lesson.model[0])}</p><p class="mut">${esc(lesson.model[1])}</p>
-          <button class="chip" type="button" data-clip="example" data-label="Sample reply">▶ Listen to the sample reply</button>
+          ${listenButton(audioFiles.example, 'Sample reply')}
         </details>
+        ${lesson.followUp ? `<details class="level-follow-up">
+          <summary>Try a second turn</summary>
+          <p lang="vi"><strong>${esc(lesson.followUp[0])}</strong></p>
+          <p class="mut">${esc(lesson.followUp[1])}</p>
+          <p>${esc(lesson.followUp[2])}</p>
+          <details><summary>Show a possible reply</summary>
+            <p lang="vi">${esc(lesson.followUp[3])}</p><p class="mut">${esc(lesson.followUp[4])}</p>
+          </details>
+        </details>` : ''}
         <div class="level-recording" data-response hidden>
           <button class="chip" type="button" data-record>Record my reply</button>
           <p class="mut">Your recording stays in this lesson on this device.</p>
@@ -1158,7 +1174,7 @@
         <p class="mut level-note">Want feedback on your reply? <a class="level-text-link" href="study-with.html#goals">Ask Thành about private lessons</a>. <a class="level-text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf6m58kWdK7_lp_xDzCUMQeTFoxDa_ER4xdjAjz6DM5VcdTPA/viewform?hl=en&amp;usp=pp_url&amp;entry.513181119=A2%E2%80%93B2%20practice">Give feedback on this practice</a>.</p>
       </section>`;
 
-    const player = app.querySelector('.level-audio');
+    const player = app.querySelector('audio[aria-label="Conversation audio"]');
     const clipPlayer = new Audio();
     const message = app.querySelector('[data-audio-message]');
     const speeds = [...app.querySelectorAll('[data-rate]')];
@@ -1168,7 +1184,7 @@
 
     function pauseExamples() {
       request++;
-      player.pause();
+      player?.pause();
       clipPlayer.pause();
     }
     const response = responseRecorder(app.querySelector('[data-response]'),pauseExamples);
@@ -1176,14 +1192,14 @@
       pauseExamples();
       response?.dispose();
     };
-    for (const audio of [player, clipPlayer]) {
+    for (const audio of [player, clipPlayer].filter(Boolean)) {
       audio.preservesPitch = true;
       audio.addEventListener('loadedmetadata', () => { audio.playbackRate = selectedRate; });
       audio.addEventListener('error', () => {
         message.textContent = 'Audio could not load. Try again or reopen the practice.';
       });
     }
-    player.addEventListener('play', () => {
+    player?.addEventListener('play', () => {
       request++;
       clipPlayer.pause();
       response?.pause();
@@ -1211,11 +1227,11 @@
       button.onclick = () => {
         const currentRequest = ++request;
         const { clip, label } = button.dataset;
-        player.pause();
+        player?.pause();
         response?.pause();
         if (clip !== activeClip) {
           activeClip = clip;
-          clipPlayer.src = base + clip + '.m4a';
+          clipPlayer.src = clip;
         } else {
           clipPlayer.currentTime = 0;
         }
@@ -1239,14 +1255,14 @@
           feedback.textContent = 'Correct. ' + explanation;
         } else {
           button.classList.add('w');
-          feedback.textContent = 'Listen once more and try another answer.';
+          feedback.textContent = 'Check the exchange for a clue, then try another answer.';
         }
       };
     }
     app.querySelector('[data-finish]').onclick = () => {
       const feedback = app.querySelector('[data-progress]');
       if (correctChoices.size !== lesson.quiz.length) {
-        feedback.textContent = 'Complete the listening questions first.';
+        feedback.textContent = 'Complete the understanding questions first.';
         return;
       }
       const progress = [...new Set([...completedLessons(),lesson.id])];
