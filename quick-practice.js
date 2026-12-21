@@ -1,19 +1,19 @@
 (() => {
   const cards = [
   {
-    "title": "Order an iced tea",
+    "title": "Order a coffee to go",
     "level": "A1",
     "mode": "Build the line",
     "kind": "build",
-    "photo": "photos/tra-da.jpg",
-    "alt": "A glass of Vietnamese iced tea",
-    "scene": "You’re ordering from a woman a little older than you.",
-    "instruction": "Listen, then tap the pieces in the order you hear them.",
-    "vi": "Chị ơi, cho em một ly trà đá.",
-    "en": "Excuse me, could I have an iced tea?",
-    "audio": "studio-media/course/0d20b5c41a1b433078.m4a",
+    "photo": "photos/ca-phe-sua-da.jpg",
+    "alt": "Vietnamese iced coffee with condensed milk",
+    "scene": "You’re at a coffee shop. Listen to the customer order and say where they’ll drink it.",
+    "instruction": "Listen to the exchange, then put the customer’s first line in order.",
+    "vi": "Chị ơi, cho em một ly cà phê sữa đá.",
+    "en": "Excuse me, I’d like an iced coffee with condensed milk, please.",
+    "audio": "studio-media/ordering-a-drink.mp3",
     "parts": [
-      "một ly trà đá.",
+      "một ly cà phê sữa đá.",
       "Chị ơi,",
       "cho em"
     ],
@@ -24,41 +24,43 @@
     ],
     "success": "Chị ơi gets her attention. Cho em is the request, followed by what you’d like.",
     "retry": "Listen for who the customer calls first, then the request.",
-    "say": "Say it again and swap trà đá for cà phê sữa đá.",
+    "say": "Make your own order. Swap cà phê sữa đá for trà đá, then say if it’s for here or to go.",
     "destination": "learn.html#a1/order",
     "note": [
       "Why is em “I” here?",
       "In this exchange, the customer calls the older woman chị and refers to themself as em. Those words can mark the relationship between the speakers even when they aren’t related.",
       "https://www.cambridge.org/core/journals/language-variation-and-change/article/shifting-rules-across-generations-variable-subject-expression-in-the-canberra-vietnamese-heritage-language/4BEC843B095A980D6D8FB0522B235BA0"
-    ]
+    ],
+    "transcript": "Chị ơi, cho em một ly cà phê sữa đá.\nEm uống ở đây hay mang đi?\nDạ, mang đi chị."
   },
   {
-    "title": "Catch the market price",
+    "title": "Catch the café price",
     "level": "A2",
     "mode": "Listen for a detail",
     "kind": "choice",
-    "photo": "photos/trai-cay.jpg",
-    "alt": "Fruit for sale",
-    "scene": "You ask for half a kilo of ripe mangoes. The seller tells you the price.",
-    "instruction": "Listen to the seller. What’s the total?",
-    "vi": "Được em. Nửa ký là ba chục ngàn nha.",
-    "en": "Sure. Half a kilo is thirty thousand đồng.",
-    "audio": "studio-media/levels/at-the-fruit-stall/line-4.m4a",
+    "photo": "photos/ca-phe.jpg",
+    "alt": "Vietnamese coffee",
+    "scene": "At a café, a customer asks how much a drink costs.",
+    "instruction": "Listen to the exchange. How much does the drink cost?",
+    "vi": "Ba mươi lăm ngàn em.",
+    "en": "Thirty-five thousand đồng.",
+    "audio": "studio-media/listening-for-prices.mp3",
     "options": [
-      "3,000 đồng",
-      "30,000 đồng",
-      "60,000 đồng"
+      "15,000 đồng",
+      "35,000 đồng",
+      "50,000 đồng"
     ],
     "answer": 1,
-    "success": "Ba chục is thirty. Ngàn is thousand. Together they make thirty thousand.",
-    "retry": "Listen again for the words after là. Can you hear ngàn?",
-    "say": "Confirm the price out loud. Ba chục ngàn hả chị?",
-    "destination": "lessons.html#practice-at-the-fruit-stall",
+    "success": "Ba mươi lăm means thirty-five. Ngàn means thousand.",
+    "retry": "Listen for ba mươi lăm in the seller’s reply.",
+    "say": "Confirm the price out loud. Ba mươi lăm ngàn hả anh?",
+    "destination": "lessons.html#numbers",
     "note": [
-      "Why did I only hear ba chục?",
-      "In a price conversation, a seller may shorten ba chục ngàn to ba chục when the unit is clear. If you’re unsure, repeat the amount with ngàn to check.",
+      "Why is it lăm here?",
+      "In ba mươi lăm (35), you hear lăm for the last digit. On its own, five is năm.",
       "https://openbooks.lib.msu.edu/vietnamese/open/download?type=pdf#page=313"
-    ]
+    ],
+    "transcript": "Anh ơi, ly này bao nhiêu vậy anh?\nBa mươi lăm ngàn em.\nDạ, em gửi anh."
   },
   {
     "title": "Reply when Má checks in",
@@ -166,7 +168,7 @@
     byId('activity-title').textContent = card.title;
     byId('situation').textContent = card.scene;
     byId('instruction').textContent = card.instruction;
-    byId('transcript').textContent = card.vi;
+    byId('transcript').textContent = card.transcript || card.vi;
     byId('transcript').closest('details').open = false;
     byId('scene-photo').alt = card.alt;
     byId('scene-photo').src = card.photo;

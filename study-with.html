@@ -60,7 +60,7 @@
     <h1 id="study-title">Study with Kiến Thành</h1>
     <p>Practise the Southern Vietnamese you want to use, from ordering lunch in Saigon to catching up with family. We'll work on the words, sounds and conversations that come up in your life.</p>
     <div class="row">
-      <a class="button primary" href="#trial">See the trial lesson</a>
+      <a class="button primary" href="#trial">Request a 30-minute trial</a>
       <a class="button" href="#booking-title">See lesson packages</a>
     </div>
   </section>
@@ -70,8 +70,8 @@
       <h2 id="trial-title">A 30-minute trial with Thành</h2>
       <p class="trial-rate"><strong>$12</strong><span class="sub">USD · 30 minutes · Online</span></p>
       <p>Try a short conversation based on why you’re learning Vietnamese.</p>
-      <div class="row"><a class="button primary" href="#goals" data-option="30-minute trial">Request a trial lesson</a></div>
-      <small>Thành confirms the time and payment details with you before the lesson.</small>
+      <div class="row"><a class="button primary" href="#goals" data-option="30-minute trial">Request a trial</a></div>
+      <small>Share your goal, available times and time zone. Once you and Thành agree on a time, he’ll send you a private Google Meet link.</small>
     </div>
     <ol class="trial-outline">
       <li><strong>Tell Thành about your goal.</strong> A trip, a family conversation, or the sounds you want to practise.</li>
@@ -97,6 +97,7 @@
   <section class="section" aria-labelledby="booking-title">
     <h2 id="booking-title">Book directly with Thành</h2>
     <p class="sub">Private online lessons · 50 minutes each · USD</p>
+    <p><a href="#trial">New to Vietnamate? Start with a 30-minute trial.</a></p>
     <ul class="rates">
       <li class="rate main-plan">
         <h3>6 lessons</h3><p class="price">$126</p>
@@ -189,7 +190,7 @@
           <option>Just sharing my goals</option>
         </select>
       </label>
-      <label>What times usually work for you? <small>(optional)</small>
+      <label>What times work for you, and what’s your time zone? <small>(optional)</small>
         <input name="availability" maxlength="120" placeholder="e.g. Sundays after 4 pm, Los Angeles">
       </label>
       <label>Anything else? <small>(optional)</small>
@@ -212,7 +213,7 @@ const form = document.querySelector('#goals-form');
 const message = document.querySelector('#message');
 const preview = document.querySelector('#preview');
 const status = document.querySelector('#copy-status');
-// Add the responder links from the form setup once the public form is ready.
+// Add the published Google Forms responder links when verified.
 const inquiryLinks = null;
 const inquiry = document.querySelector('#inquiry-link');
 if (inquiryLinks) {

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My progress · Vietnamate</title>
+<meta name="description" content="See which Vietnamate lessons you’ve completed and share your progress with Thành.">
+<link rel="stylesheet" href="learn.css">
+<style>
+.progress-hero{border-radius:20px;padding:clamp(22px,5vw,46px);background:radial-gradient(ellipse at 88% 25%,#beeaff,transparent 66%),#eef7ff}
+.progress-hero p{margin-top:12px;max-width:58ch}
+.progress-list{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.progress-list li{border:1px solid var(--edge);border-radius:12px;padding:14px;background:#fff}
+.progress-list strong,.progress-list span,.progress-list progress{display:block}
+.progress-list progress{width:100%;height:8px;accent-color:var(--blue);margin:9px 0}
+.progress-list span{font-size:.9rem;color:var(--sub)}
+#final-score{margin-top:14px}
+#share-form,#report-box{display:grid;max-width:39rem;gap:10px;margin-top:14px}
+#report-box[hidden]{display:none}
+#share-form input,#report-box textarea{padding:9px 12px;border:1px solid #829eb3;border-radius:8px;font:inherit;color:var(--ink);width:100%}
+#report-box textarea{resize:vertical;background:var(--surface)}
+</style>
+<script src="learn-data.js?v=20261219" defer></script>
+<script src="levels.js?v=20261220" defer></script>
+<script src="progress.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <a href="index.html" class="wordmark" data-learning-link>vietnamate<span>.</span></a>
+  <nav aria-label="Learning paths">
+    <a href="learn.html#a1" data-learning-link>A1 course</a>
+    <a href="learn.html#heritage" data-learning-link>Heritage Vietnamese</a>
+    <a href="lessons.html#levels" data-learning-link>A2–B2 practice</a>
+  </nav>
+</header>
+<main>
+  <section class="progress-hero" aria-labelledby="progress-title">
+    <h1 id="progress-title">My progress</h1>
+    <p class="sub">See the lessons you’ve completed in this browser. To see the progress from a named lesson link, open this page from that same link.</p>
+  </section>
+  <section class="section" aria-labelledby="completed-title">
+    <h2 id="completed-title">Completed lessons</h2>
+    <p class="sub" id="profile"></p>
+    <ul class="progress-list" id="progress-list"></ul>
+    <p id="final-score" hidden></p>
+    <div class="row" style="margin-top:18px">
+      <a class="button primary" id="continue" href="learn.html#a1" data-learning-link>Continue learning</a>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="share-title">
+    <h2 id="share-title">Share with Thành</h2>
+    <p class="sub">Create a dated summary to paste into your chat with Thành. It includes the name you enter and your lesson totals. Vietnamate does not send it automatically.</p>
+    <form id="share-form">
+      <label for="report-name">Name Thành knows you by</label>
+      <input id="report-name" autocomplete="given-name" maxlength="40" required>
+      <div><button class="button primary">Prepare my summary</button></div>
+    </form>
+    <div id="report-box" hidden>
+      <label for="report">Your progress summary</label>
+      <textarea id="report" rows="10" readonly></textarea>
+      <div><button class="button" type="button" id="copy-report">Copy summary</button></div>
+    </div>
+    <p class="sub" role="status" id="share-status"></p>
+  </section>
+</main>
+<footer class="site-foot"><span>Vietnamate · Southern Vietnamese with Kiến Thành</span><a href="study-with.html#trial">Trial booking</a></footer>
+</body>
+</html>

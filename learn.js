@@ -24,6 +24,13 @@
     if (params.get('s')) url.searchParams.set('s',params.get('s'));
     return esc(url.href);
   }
+  document.querySelectorAll('.site-head a, .site-foot a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href.startsWith('#')) return;
+    const url = new URL(href, location.href);
+    if (params.has('s')) url.searchParams.set('s', student);
+    link.href = url.href;
+  });
   let player;
   function play(text, slow=false) {
     if (!Object.hasOwn(clips,text)) return;

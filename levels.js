@@ -962,6 +962,12 @@
     ]
   }
 ];
+  if (typeof V === 'undefined') {
+    window.VietnamateLevelCatalog = levels.map(({level, lessons}) => ({
+      level, ids: lessons.map(lesson => lesson.id)
+    }));
+    return;
+  }
   const passedKey = 'vietnamate:levels:' + encodeURIComponent(NAME || 'guest');
 
   function completedLessons() {
