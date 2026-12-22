@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Culture stories · Vietnamate</title>
+<meta name="description" content="Read a story from Vietnam, hear the language and try saying it yourself.">
+<link rel="stylesheet" href="learn.css">
+<style>
+.culture-hero{padding:clamp(24px,6vw,54px);border-radius:22px;background:radial-gradient(ellipse at 90% 8%,#b8e8fc,transparent 63%),#eff7ff}
+.culture-hero p{margin-top:12px;max-width:53ch}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.story-card{display:block;color:var(--ink);text-decoration:none;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:#fff}
+.story-card:hover{border-color:#6198be}
+.story-card img,.story-detail img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.story-card>div,.story-detail>div{padding:18px}
+.story-card h2{font-size:1.32rem}
+.story-card p,.story-detail p{margin-top:7px}
+.story-detail{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;overflow:hidden;border:1px solid var(--edge);border-radius:16px}
+.story-detail h1{font-size:clamp(1.8rem,4.5vw,3.5rem)}
+.culture-level{font-size:.88rem;font-weight:700;color:#275b80}
+.story-word-list{display:grid;gap:8px;padding:0;list-style:none;margin:10px 0}
+.story-word-list li{border-bottom:1px solid var(--edge);padding:6px 0}
+.culture-readings{display:grid;gap:12px;margin-top:12px}
+.culture-reading{background:#eff8ff;border-radius:10px;padding:14px}
+.culture-reading p{margin:6px 0}
+.culture-reading audio{display:block;width:100%;margin:8px 0}
+.culture-reading summary{font-size:.92rem}
+.culture-question{margin:12px 0;padding:10px 12px;border:1px solid var(--edge);border-radius:10px;min-width:0}
+.culture-question legend{font-weight:700}
+.culture-question .row{align-items:stretch}
+.culture-question button{max-width:100%;text-align:left}
+.culture-question button.correct{background:#d6f3e5;border-color:#599d82}
+.culture-question button.wrong{background:#fdf0ea;border-color:#c68973}
+.culture-question p{margin-top:7px;min-height:1.6em}
+.culture-sources{margin:12px 0 0;padding-left:1.2em}
+.culture-sources li+li{margin-top:7px}
+.culture-practice{background:#edf8ff}
+.culture-practice p{margin:9px 0}
+@media(max-width:600px){.story-grid,.story-detail{grid-template-columns:1fr}}
+</style>
+<script src="culture.js?v=20261225" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <a href="index.html" class="wordmark">vietnamate<span>.</span></a>
+  <nav aria-label="Learning paths"><a href="learn.html#a1">A1 course</a><a href="vocab.html">Vocabulary</a><a href="travel.html">Travel</a></nav>
+</header>
+<main id="stories"></main>
+<footer class="site-foot"><span>Vietnamate · Southern Vietnamese with Kiến Thành</span><a href="learn.html#credits">Photo credits</a></footer>
+</body>
+</html>
