@@ -31,11 +31,16 @@
     if (params.has('s')) url.searchParams.set('s', student);
     link.href = url.href;
   });
+  const setAudio = new Map();
+  for (const topic of window.VietnamateWordSets || []) {
+    topic.words.forEach((word,index)=>setAudio.set(word.vi,'studio-media/vocabulary/'+topic.id+'-'+(index+1)+'-vi.mp3'));
+  }
+  const wordAudio = text => setAudio.get(text) || (Object.hasOwn(clips,text) ? 'studio-media/course/'+clips[text]+'.m4a' : '');
   let player;
   function play(text, slow=false) {
-    if (!Object.hasOwn(clips,text)) return;
+    if (!wordAudio(text)) return;
     if (player) player.pause();
-    const audio=new Audio('studio-media/course/' + clips[text] + '.m4a');
+    const audio=new Audio(wordAudio(text));
     player=audio;
     audio.preservesPitch=true;
     audio.playbackRate=slow?.78:1;
@@ -43,7 +48,7 @@
     audio.play().catch(()=>{if(audio===player)status.textContent='Audio could not start. Try Listen again.';});
   }
   function voice(text,slow=false,label=slow?'Slow':'Listen'){
-    if (!Object.hasOwn(clips,text)) return '';
+    if (!wordAudio(text)) return '';
     return `<button type="button" class="small-button" data-voice="${esc(text)}"${slow?' data-slow':''} aria-label="${esc((slow?'Listen slowly to ':'Listen to ')+text)}">${esc(label)}</button>`;
   }
   function saveWord(vi,en) {
