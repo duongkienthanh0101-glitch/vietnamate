@@ -220,8 +220,8 @@ window.VietnamateWordSets = [
         "picture": "photos/vocabulary/662a7df035.jpg"
       },
       {
-        "vi": "lo",
-        "en": "worried",
+        "vi": "hơi lo",
+        "en": "a little worried",
         "example": "Mai thi nên mình hơi lo.",
         "translation": "I have an exam tomorrow, so I’m a little worried.",
         "picture": "photos/vocabulary/0bd62a2517.jpg"
@@ -382,7 +382,7 @@ window.VietnamateWordSets = [
       {
         "vi": "sinh tố bơ",
         "en": "avocado smoothie",
-        "example": "Em muốn một ly sinh tố bơ.",
+        "example": "Cho em một ly sinh tố bơ.",
         "translation": "I’d like an avocado smoothie.",
         "picture": "photos/vocabulary/f6706ea333.jpg"
       },
@@ -441,8 +441,8 @@ window.VietnamateWordSets = [
       {
         "vi": "nón",
         "en": "hat",
-        "example": "Ra nắng nhớ đội nón.",
-        "translation": "Remember to wear a hat in the sun.",
+        "example": "Em đội nón khi ra đường.",
+        "translation": "I wear a hat when I go out.",
         "picture": "photos/vocabulary/0b5ad7f026.jpg"
       },
       {
@@ -491,16 +491,16 @@ window.VietnamateWordSets = [
         "picture": "photos/vocabulary/b60862f485.jpg"
       },
       {
-        "vi": "balo",
+        "vi": "ba lô",
         "en": "backpack",
-        "example": "Em bỏ sách vô balo.",
+        "example": "Em bỏ sách vô ba lô.",
         "translation": "I put my book in my backpack.",
         "picture": "photos/vocabulary/0ccf90eb09.jpg"
       },
       {
         "vi": "sạc dự phòng",
         "en": "power bank",
-        "example": "Cho em mượn sạc dự phòng nha.",
+        "example": "Cho em mượn sạc dự phòng nhé.",
         "translation": "Can I borrow your power bank?",
         "picture": "photos/vocabulary/11723c4a50.jpg"
       },
@@ -521,7 +521,7 @@ window.VietnamateWordSets = [
       {
         "vi": "chai nước",
         "en": "water bottle",
-        "example": "Em có chai nước trong balo.",
+        "example": "Em có chai nước trong ba lô.",
         "translation": "I’ve got a water bottle in my backpack.",
         "picture": "photos/vocabulary/ed3bacafd6.jpg"
       }
